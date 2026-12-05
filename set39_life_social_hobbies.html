@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set 39: Life, Social and Hobbies</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f8f8f6;color:#1a1a1a;padding:16px;max-width:680px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.controls select,.controls button{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.controls button:hover{background:#f0f0ee}
+.btn-clear{color:#993C1D;border-color:#F5C4B3}.btn-clear:hover{background:#FAECE7}
+.stats{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat{background:#f0f0ee;border-radius:8px;padding:6px 12px;font-size:12px;color:#666}
+.stat span{font-weight:500;color:#1a1a1a;font-size:14px;display:block}
+.saved-badge{font-size:11px;color:#0F6E56;background:#E1F5EE;padding:3px 10px;border-radius:20px;display:none}
+.prog-bg{background:#e8e8e5;border-radius:4px;height:4px;margin-bottom:8px}
+.prog-fill{background:#1D9E75;height:4px;border-radius:4px;transition:width 0.3s}
+.counter{font-size:12px;color:#888;text-align:center;margin-bottom:10px}
+.card-wrap{margin-bottom:10px;cursor:pointer}
+.face{border-radius:12px;border:1px solid #e0e0dd;background:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;transition:opacity 0.15s}
+.face.hidden{display:none}
+.badges{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.b-beg{background:#EAF3DE;color:#27500A}
+.b-int{background:#FEF3C7;color:#92400E}
+.b-topic{background:#f0f0ee;color:#555;font-weight:400}
+.card-word{font-size:22px;font-weight:500;color:#1a1a1a;flex:1;display:flex;align-items:center;line-height:1.3}
+.card-hint{font-size:12px;color:#aaa;margin-top:8px}
+.card-trans{font-size:18px;font-weight:500;color:#1a1a1a}
+.card-note{font-size:13px;color:#555;margin-top:6px}
+.card-note-red{font-size:12px;color:#993C1D;background:#FAECE7;padding:4px 8px;border-radius:6px;margin-top:6px}
+.card-ex{font-size:13px;color:#888;font-style:italic;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0ee}
+.mark-row{display:none;gap:8px;margin-top:8px}
+.mark-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.listen{font-size:12px;padding:5px 10px;margin:8px 6px 0 0;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}.listen:hover{background:#f0f0ee}
+.btn-k{color:#0F6E56;border-color:#9FE1CB}.btn-k:hover{background:#E1F5EE}
+.btn-a{color:#993C1D;border-color:#F5C4B3}.btn-a:hover{background:#FAECE7}
+.nav-row{display:flex;gap:8px;margin-top:8px}
+.nav-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.nav-row button:hover{background:#f0f0ee}
+.done{text-align:center;padding:2rem 1rem;background:#fff;border-radius:12px;border:1px solid #e0e0dd}
+.done .big{font-size:44px;font-weight:500}
+.done .sub{font-size:14px;color:#888;margin:8px 0 20px}
+.done button{padding:8px 20px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:4px}
+.done button:hover{background:#f0f0ee}
+.dir-badge{font-size:11px;color:#888;text-align:right}
+.modal-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:12px;padding:20px;max-width:340px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,0.12)}
+.modal h3{font-size:15px;font-weight:500;margin-bottom:12px}
+.modal textarea{width:100%;height:80px;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;font-family:monospace;resize:none}
+.modal .modal-btns{display:flex;gap:8px;margin-top:10px}
+.modal .modal-btns button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.modal .modal-btns button:hover{background:#f0f0ee}
+.btn-import-apply{background:#EAF3DE!important;color:#27500A;border-color:#9FE1CB!important}
+</style>
+</head>
+<body>
+<h1>Set 39: Life, Social and Hobbies</h1>
+<p class="subtitle">85 sentences · life in Toronto and Canada · dating · gym and food · gaming · culture and origins</p>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3 id="modal-title">Export progress</h3>
+    <textarea id="modal-text" placeholder="Paste your code here..."></textarea>
+    <div class="modal-btns">
+      <button onclick="closeModal()">Cancel</button>
+      <button id="modal-action-btn" onclick="modalAction()">Copy code</button>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <select id="ftopic">
+    <option value="all">All topics</option>
+    <option value="canada">Life in Toronto and Canada</option>
+    <option value="dating">Dating and getting closer</option>
+    <option value="gym-food">Gym, cooking and food</option>
+    <option value="gaming">Gaming</option>
+    <option value="culture">India, culture and origins</option>
+  </select>
+  <button onclick="shuffle()">Shuffle</button>
+  <button onclick="toggleDir()">Flip direction</button>
+  <button onclick="reviewAgain()" id="btn-review" style="display:none">Review practice (0)</button>
+  <button onclick="openExport()">Export</button>
+  <button onclick="openImport()">Import</button>
+  <button class="btn-clear" onclick="confirmClear()">Clear progress</button>
+</div>
+<span class="saved-badge" id="saved-badge">Progress saved</span>
+
+<div class="stats">
+  <div class="stat"><span id="st">0</span>total</div>
+  <div class="stat"><span id="sk">0</span>know it</div>
+  <div class="stat"><span id="sa">0</span>practice</div>
+  <div class="stat"><span id="sl">0</span>left</div>
+</div>
+
+<div class="prog-bg"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+<div class="counter" id="ctr">-</div>
+<div id="area"></div>
+
+<script>
+const DECK_ID='set39';
+const ALL=[
+{"f": "Il fait vraiment très froid à Toronto en hiver.", "e": "It's really cold in Toronto in winter.", "note": "Focus: il fait froid", "topic": "canada", "diff": "beginner"},
+{"f": "Il me faut un bon manteau d'hiver et des bottes.", "e": "I need a good winter coat and boots.", "note": "Focus: il me faut", "topic": "canada", "diff": "beginner"},
+{"f": "Il y a beaucoup de neige cette semaine.", "e": "There's a lot of snow this week.", "note": "Focus: beaucoup de", "topic": "canada", "diff": "beginner"},
+{"f": "Les rues sont verglacées, fais attention.", "e": "The streets are icy, be careful.", "note": "Focus: faire attention", "topic": "canada", "diff": "beginner"},
+{"f": "Quel bus va au centre-ville ?", "e": "Which bus goes downtown?", "note": "Focus: quel; au", "topic": "canada", "diff": "beginner"},
+{"f": "Combien coûte un abonnement de transport ?", "e": "How much is a transit pass?", "note": "Focus: abonnement", "topic": "canada", "diff": "beginner"},
+{"f": "Je prends le métro pour aller au travail.", "e": "I take the subway to go to work.", "note": "Focus: pour + infinitive", "topic": "canada", "diff": "beginner"},
+{"f": "J'ai besoin d'une carte de crédit au Canada.", "e": "I need a credit card in Canada.", "note": "Focus: avoir besoin de", "topic": "canada", "diff": "beginner"},
+{"f": "Je cherche un appartement au centre-ville.", "e": "I'm looking for an apartment downtown.", "note": "Focus: chercher", "topic": "canada", "diff": "beginner"},
+{"f": "Le loyer est très élevé dans cette ville.", "e": "The rent is very high in this city.", "note": "Focus: élevé", "topic": "canada", "diff": "beginner"},
+{"f": "Mon propriétaire est sympa.", "e": "My landlord is nice.", "note": "Focus: propriétaire", "topic": "canada", "diff": "beginner"},
+{"f": "Je dois faire une demande de carte santé.", "e": "I need to apply for a health card.", "note": "Focus: faire une demande de", "topic": "canada", "diff": "beginner"},
+{"f": "J'attends que ma demande de résidence permanente soit traitée.", "e": "I'm waiting for my permanent residence application to be processed.", "note": "Focus: attendre que + subjonctif", "topic": "canada", "diff": "intermediate"},
+{"f": "Je prépare le TCF Canada.", "e": "I'm preparing for the TCF Canada.", "note": "Focus: préparer", "topic": "canada", "diff": "beginner"},
+{"f": "Il me faut un bon score en français pour obtenir plus de points.", "e": "I need a good French score to get more points.", "note": "Focus: plus de", "topic": "canada", "diff": "beginner"},
+{"f": "Le français m'aide dans ma demande d'immigration.", "e": "French helps with my immigration application.", "note": "Focus: aider dans", "topic": "canada", "diff": "beginner"},
+{"f": "J'aimerais travailler dans un environnement francophone.", "e": "I'd like to work in a French-speaking environment.", "note": "Focus: francophone", "topic": "canada", "diff": "beginner"},
+{"f": "Où est-ce que je peux trouver un groupe de conversation en français ?", "e": "Where can I find a French conversation group?", "note": "Focus: groupe de conversation", "topic": "canada", "diff": "beginner"},
+{"f": "Au Québec, on parle français différemment.", "e": "In Quebec, they speak French differently.", "note": "Focus: au Québec; différemment", "topic": "canada", "diff": "beginner"},
+{"f": "Les gens sont très polis au Canada.", "e": "People in Canada are very polite.", "note": "Focus: poli (adjective plural)", "topic": "canada", "diff": "beginner"},
+{"f": "Je vais prendre un café chez Tim Hortons.", "e": "I'm going to get a coffee at Tim Hortons.", "note": "Focus: chez", "topic": "canada", "diff": "beginner"},
+{"f": "Où est-ce que je peux faire mes courses ?", "e": "Where can I do my grocery shopping?", "note": "Focus: faire les courses", "topic": "canada", "diff": "beginner"},
+{"f": "Je fais mes courses une fois par semaine.", "e": "I do my shopping once a week.", "note": "Focus: une fois par semaine", "topic": "canada", "diff": "beginner"},
+{"f": "Vous acceptez les cartes de crédit ?", "e": "Do you accept credit cards?", "note": "Focus: accepter", "topic": "canada", "diff": "beginner"},
+{"f": "Les prix sont plus élevés que prévu.", "e": "Prices are higher than I expected.", "note": "Focus: plus ... que prévu", "topic": "canada", "diff": "beginner"},
+{"f": "La taxe est en plus ?", "e": "Is the tax extra?", "note": "Focus: en plus", "topic": "canada", "diff": "beginner"},
+{"f": "Je voudrais une carte SIM.", "e": "I'd like a SIM card.", "note": "Focus: carte SIM", "topic": "canada", "diff": "beginner"},
+{"f": "Il y a une salle de sport près d'ici ?", "e": "Is there a gym nearby?", "note": "Focus: près d'ici", "topic": "canada", "diff": "beginner"},
+{"f": "Les journées sont courtes en hiver.", "e": "The days are short in winter.", "note": "Focus: court (adjective plural)", "topic": "canada", "diff": "beginner"},
+{"f": "J'ai hâte que le printemps arrive.", "e": "I can't wait for spring.", "note": "Focus: avoir hâte que + subjonctif", "topic": "canada", "diff": "intermediate"},
+{"f": "Je peux te poser une question ?", "e": "Can I ask you something?", "note": "Focus: poser une question", "topic": "dating", "diff": "beginner"},
+{"f": "Tu as un beau sourire.", "e": "You have a nice smile.", "note": "Focus: beau before noun", "topic": "dating", "diff": "beginner"},
+{"f": "J'ai vraiment aimé discuter avec toi.", "e": "I really enjoyed talking with you.", "note": "Focus: aimer + infinitive", "topic": "dating", "diff": "beginner"},
+{"f": "Ça te dirait de dîner avec moi un de ces jours ?", "e": "Would you like to have dinner with me sometime?", "note": "Focus: ça te dirait de", "topic": "dating", "diff": "beginner"},
+{"f": "Je connais un bon restaurant pas loin d'ici.", "e": "I know a good restaurant not far from here.", "note": "Focus: connaître", "topic": "dating", "diff": "beginner"},
+{"f": "T'es libre vendredi soir ?", "e": "Are you free on Friday night?", "note": "Focus: spoken: t'es", "topic": "dating", "diff": "beginner"},
+{"f": "Je peux te donner mon numéro ?", "e": "Can I give you my number?", "note": "Focus: donner à + te", "topic": "dating", "diff": "beginner"},
+{"f": "Je t'envoie un message plus tard.", "e": "I'll text you later.", "note": "Focus: envoyer un message", "topic": "dating", "diff": "beginner"},
+{"f": "Je me suis vraiment bien amusé ce soir.", "e": "I had a really nice time tonight.", "note": "Focus: s'amuser; adverb placement", "topic": "dating", "diff": "beginner"},
+{"f": "J'aimerais beaucoup te revoir.", "e": "I'd love to see you again.", "note": "Focus: conditionnel; revoir", "topic": "dating", "diff": "intermediate"},
+{"f": "Tu veux que je te raccompagne ?", "e": "Do you want me to walk you home?", "note": "Focus: vouloir que + subjonctif", "topic": "dating", "diff": "intermediate"},
+{"f": "Tu cherches quoi, toi ?", "e": "What are you looking for?", "note": "Focus: spoken", "topic": "dating", "diff": "beginner"},
+{"f": "Je ne cherche rien de compliqué.", "e": "I'm not looking for anything complicated.", "note": "Focus: ne ... rien de + adjective", "topic": "dating", "diff": "beginner"},
+{"f": "J'aime prendre les choses doucement.", "e": "I like taking things slowly.", "note": "Focus: doucement", "topic": "dating", "diff": "beginner"},
+{"f": "On va apprendre à se connaître.", "e": "Let's get to know each other.", "note": "Focus: apprendre à + pronominal", "topic": "dating", "diff": "intermediate"},
+{"f": "Excuse-moi, je suis un peu nerveux.", "e": "Sorry, I'm a bit nervous.", "note": "Focus: un peu", "topic": "dating", "diff": "beginner"},
+{"f": "Pas de souci, je comprends.", "e": "No problem, I understand.", "note": "Focus: pas de souci", "topic": "dating", "diff": "beginner"},
+{"f": "Je respecte ta décision.", "e": "I respect your decision.", "note": "Focus: respecter", "topic": "dating", "diff": "beginner"},
+{"f": "On peut rester amis.", "e": "We can stay friends.", "note": "Focus: rester + adjective", "topic": "dating", "diff": "beginner"},
+{"f": "Merci d'avoir été honnête avec moi.", "e": "Thanks for being honest with me.", "note": "Focus: infinitif passé (être)", "topic": "dating", "diff": "intermediate"},
+{"f": "Je vais à la salle quatre fois par semaine.", "e": "I go to the gym four times a week.", "note": "Focus: par semaine", "topic": "gym-food", "diff": "beginner"},
+{"f": "J'essaie de perdre un peu de gras.", "e": "I'm trying to lose some fat.", "note": "Focus: essayer de", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je mange beaucoup de protéines.", "e": "I eat a lot of protein.", "note": "Focus: beaucoup de", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je prépare mes repas de la semaine le dimanche.", "e": "I prepare my meals for the week on Sundays.", "note": "Focus: le dimanche = habit", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je fais du poulet avec du riz et des légumes.", "e": "I'm cooking chicken with rice and vegetables.", "note": "Focus: partitive du / des", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je ne mange pas beaucoup de sucre.", "e": "I don't eat much sugar.", "note": "Focus: pas beaucoup de", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je bois au moins deux litres d'eau par jour.", "e": "I drink at least two liters of water a day.", "note": "Focus: au moins; par jour", "topic": "gym-food", "diff": "beginner"},
+{"f": "Aujourd'hui, je fais des squats.", "e": "Today I'm doing squats.", "note": "Focus: faire des", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je fais de la musculation le matin.", "e": "I lift weights in the morning.", "note": "Focus: faire de la", "topic": "gym-food", "diff": "beginner"},
+{"f": "Tu fais combien de séries ?", "e": "How many sets do you do?", "note": "Focus: combien de", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je dois me reposer entre les séries.", "e": "I need to rest between sets.", "note": "Focus: se reposer", "topic": "gym-food", "diff": "beginner"},
+{"f": "J'ai des courbatures à cause de l'entraînement d'hier.", "e": "I'm sore because of yesterday's workout.", "note": "Focus: à cause de", "topic": "gym-food", "diff": "beginner"},
+{"f": "J'essaie de dormir huit heures.", "e": "I try to sleep eight hours.", "note": "Focus: essayer de", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je prends un jour de repos le dimanche.", "e": "I take a rest day on Sundays.", "note": "Focus: jour de repos", "topic": "gym-food", "diff": "beginner"},
+{"f": "Le secret, c'est d'être régulier.", "e": "The secret is being consistent.", "note": "Focus: c'est de + infinitive", "topic": "gym-food", "diff": "beginner"},
+{"f": "Je joue à un jeu de rôle.", "e": "I'm playing a role-playing game.", "note": "Focus: jouer à", "topic": "gaming", "diff": "beginner"},
+{"f": "L'histoire est incroyable.", "e": "The story is incredible.", "note": "Focus: histoire", "topic": "gaming", "diff": "beginner"},
+{"f": "La bande originale est magnifique.", "e": "The soundtrack is amazing.", "note": "Focus: bande originale", "topic": "gaming", "diff": "beginner"},
+{"f": "Je suis bloqué sur ce boss.", "e": "I'm stuck on this boss.", "note": "Focus: bloqué sur", "topic": "gaming", "diff": "beginner"},
+{"f": "Je dois améliorer mon personnage.", "e": "I need to upgrade my character.", "note": "Focus: améliorer", "topic": "gaming", "diff": "beginner"},
+{"f": "Ne me spoile pas la fin !", "e": "Don't spoil the ending for me!", "note": "Focus: negative imperative", "topic": "gaming", "diff": "beginner"},
+{"f": "J'ai envie de le rejouer en français.", "e": "I want to play it again in French.", "note": "Focus: avoir envie de", "topic": "gaming", "diff": "beginner"},
+{"f": "Le doublage est vraiment bon.", "e": "The voice acting is really good.", "note": "Focus: doublage", "topic": "gaming", "diff": "beginner"},
+{"f": "J'ai fini le jeu en quarante heures.", "e": "I finished the game in forty hours.", "note": "Focus: en + durée", "topic": "gaming", "diff": "beginner"},
+{"f": "Tu joues à quoi en ce moment ?", "e": "What are you playing at the moment?", "note": "Focus: jouer à quoi", "topic": "gaming", "diff": "beginner"},
+{"f": "En Inde, on mange beaucoup d'épices.", "e": "In India, people eat a lot of spices.", "note": "Focus: en + feminine country; beaucoup d'", "topic": "culture", "diff": "beginner"},
+{"f": "Ma langue maternelle est le pendjabi.", "e": "My mother tongue is Punjabi.", "note": "Focus: langue maternelle", "topic": "culture", "diff": "beginner"},
+{"f": "Je parle aussi l'hindi et l'anglais.", "e": "I also speak Hindi and English.", "note": "Focus: parler + article + language", "topic": "culture", "diff": "beginner"},
+{"f": "Je suis né au Pendjab.", "e": "I was born in Punjab.", "note": "Focus: naître + être", "topic": "culture", "diff": "beginner"},
+{"f": "La famille est très importante dans ma culture.", "e": "Family is very important in my culture.", "note": "Focus: importante agreement", "topic": "culture", "diff": "beginner"},
+{"f": "La cuisine indienne est très populaire ici.", "e": "Indian food is very popular here.", "note": "Focus: adjective after noun", "topic": "culture", "diff": "beginner"},
+{"f": "Vous connaissez des restaurants indiens ?", "e": "Do you know any Indian restaurants?", "note": "Focus: connaître", "topic": "culture", "diff": "beginner"},
+{"f": "Je sais cuisiner quelques plats indiens.", "e": "I can cook a few Indian dishes.", "note": "Focus: savoir + infinitive", "topic": "culture", "diff": "beginner"},
+{"f": "C'est très différent de la France.", "e": "It's very different from France.", "note": "Focus: différent de", "topic": "culture", "diff": "beginner"},
+{"f": "On me pose tout le temps des questions sur l'Inde.", "e": "People ask me about India all the time.", "note": "Focus: tout le temps", "topic": "culture", "diff": "beginner"},
+];
+
+let deck=[],cur=0,flipped=false,showFR=false,known=new Set(),again=new Set();
+function saveProgress(){try{localStorage.setItem('fc_known_'+DECK_ID,JSON.stringify([...known]));localStorage.setItem('fc_again_'+DECK_ID,JSON.stringify([...again]));localStorage.setItem('fc_cur_'+DECK_ID,String(cur));localStorage.setItem('fc_dir_'+DECK_ID,showFR?'1':'0');localStorage.setItem('fc_topic_'+DECK_ID,document.getElementById('ftopic').value);showSaved();}catch(e){}}
+function loadProgress(){try{const t=localStorage.getItem('fc_topic_'+DECK_ID);if(t)document.getElementById('ftopic').value=t;const k=localStorage.getItem('fc_known_'+DECK_ID);const a=localStorage.getItem('fc_again_'+DECK_ID);const c=localStorage.getItem('fc_cur_'+DECK_ID);const d=localStorage.getItem('fc_dir_'+DECK_ID);if(k)known=new Set(JSON.parse(k));if(a)again=new Set(JSON.parse(a));if(c)cur=parseInt(c);if(d!==null)showFR=d==='1';}catch(e){}}
+function confirmClear(){if(confirm('Clear all saved progress for this set?')){try{['fc_known_','fc_again_','fc_cur_','fc_dir_','fc_topic_'].forEach(k=>localStorage.removeItem(k+DECK_ID));}catch(e){}known=new Set();again=new Set();cur=0;showFR=false;build();}}
+function pickVoice(){const vs=speechSynthesis.getVoices();const n=x=>(x.lang||'').replace('_','-').toLowerCase();return vs.find(x=>n(x)==='fr-fr')||vs.find(x=>n(x).startsWith('fr'));}
+function speak(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=r||1;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+let savedTimer=null;
+function showSaved(){const b=document.getElementById('saved-badge');if(b){b.style.display='inline';if(savedTimer)clearTimeout(savedTimer);savedTimer=setTimeout(()=>{b.style.display='none';},2000);}}
+function build(){const t=document.getElementById('ftopic').value;deck=ALL.filter(c=>t==='all'||c.topic===t);if(cur>=deck.length)cur=0;flipped=false;updateReviewBtn();render();updateStats();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}cur=0;flipped=false;saveProgress();render();updateStats();}
+function toggleDir(){showFR=!showFR;flipped=false;saveProgress();render();}
+function updateReviewBtn(){const btn=document.getElementById('btn-review');if(btn){if(again.size>0){btn.style.display='inline';btn.textContent='Review practice ('+again.size+')';}else{btn.style.display='none';}}}
+function reviewAgain(){deck=ALL.filter(c=>again.has(ALL.indexOf(c)));cur=0;flipped=false;render();updateStats();}
+function updateStats(){document.getElementById('st').textContent=deck.length;document.getElementById('sk').textContent=known.size;document.getElementById('sa').textContent=again.size;document.getElementById('sl').textContent=Math.max(0,deck.length-cur);const p=deck.length?Math.round((cur/deck.length)*100):0;document.getElementById('prog').style.width=p+'%';document.getElementById('ctr').textContent=deck.length?'Card '+(cur+1)+' of '+deck.length:'No cards';updateReviewBtn();}
+function render(){
+  const a=document.getElementById('area');
+  if(!deck.length){a.innerHTML='<p style="color:#888;padding:1rem 0">No cards for this filter.</p>';return;}
+  if(cur>=deck.length){const k=known.size,ag=again.size;a.innerHTML=`<div class="done"><div class="big">${k}/${deck.length}</div><div class="sub">You knew ${k} - ${ag} marked for practice.</div><button onclick="build()">Restart</button></div>`;return;}
+  const c=deck[cur];
+  const idx=ALL.indexOf(c);
+  const isKnown=known.has(idx);const isAgain=again.has(idx);
+  const statusDot=isKnown?'<span style="font-size:11px;color:#0F6E56">✓ know it</span>':isAgain?'<span style="font-size:11px;color:#993C1D">↻ practice</span>':'';
+  const diffClass=c.diff==='intermediate'?'b-int':'b-beg';
+  const frontText=showFR?c.f:c.e;
+  const backMeaning=showFR?c.e:c.f;
+  const isWarning=c.f.startsWith('⚠');
+  a.innerHTML=`<div class="card-wrap" onclick="flip()">
+    <div class="face front" id="face-front">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span><span class="badge ${diffClass}">${c.diff}</span>${statusDot}</div><div class="card-word">${frontText}</div>${showFR?`<button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>`:''}<div class="card-hint">tap to reveal</div></div>
+      <div class="dir-badge">${showFR?'FR → EN':'EN → FR'}</div>
+    </div>
+    <div class="face back hidden" id="face-back">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span></div><div class="card-trans">${backMeaning}</div><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>${c.note?`<div class="${isWarning?'card-note-red':'card-note'}">${c.note}</div>`:''}${c.ex?`<div class="card-ex">${c.ex}</div>`:''}</div>
+    </div>
+  </div>
+  <div class="mark-row" id="mr"><button class="btn-a" onclick="markA()">Practice again</button><button class="btn-k" onclick="markK()">Know it</button></div>
+  <div class="nav-row"><button onclick="prev()">&#8592; Back</button><button onclick="next()">Next &#8594;</button></div>`;
+  updateStats();
+}
+function flip(){flipped=!flipped;document.getElementById('face-front').classList.toggle('hidden',flipped);document.getElementById('face-back').classList.toggle('hidden',!flipped);document.getElementById('mr').style.display=flipped?'flex':'none';}
+function markK(){const idx=ALL.indexOf(deck[cur]);known.add(idx);again.delete(idx);saveProgress();next();}
+function markA(){const idx=ALL.indexOf(deck[cur]);again.add(idx);known.delete(idx);saveProgress();next();}
+function next(){flipped=false;cur=Math.min(cur+1,deck.length);saveProgress();render();}
+function prev(){flipped=false;cur=Math.max(cur-1,0);saveProgress();render();}
+document.getElementById('ftopic').addEventListener('change',()=>{known=new Set();again=new Set();cur=0;saveProgress();build();});
+loadProgress();build();
+let _modalMode='export';
+function openExport(){_modalMode='export';const data={known:[...known],again:[...again],cur,dir:showFR};const code=btoa(JSON.stringify(data));document.getElementById('modal-title').textContent='Export progress';document.getElementById('modal-text').value=code;document.getElementById('modal-text').readOnly=true;document.getElementById('modal-action-btn').textContent='Copy code';document.getElementById('modal-action-btn').className='';document.getElementById('modal-bg').classList.add('open');}
+function openImport(){_modalMode='import';document.getElementById('modal-title').textContent='Import progress';document.getElementById('modal-text').value='';document.getElementById('modal-text').readOnly=false;document.getElementById('modal-text').placeholder='Paste your code here...';document.getElementById('modal-action-btn').textContent='Apply code';document.getElementById('modal-action-btn').className='btn-import-apply';document.getElementById('modal-bg').classList.add('open');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function modalAction(){
+  if(_modalMode==='export'){const t=document.getElementById('modal-text');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);});}catch(e){document.execCommand('copy');document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);}}
+  else{const code=document.getElementById('modal-text').value.trim();try{const data=JSON.parse(atob(code));if(data.known)known=new Set(data.known);if(data.again)again=new Set(data.again);if(typeof data.cur==='number')cur=data.cur;if(typeof data.dir==='boolean')showFR=data.dir;saveProgress();closeModal();build();}catch(e){alert('Invalid code - please check and try again.');}}
+}
+</script>
+</body>
+</html>

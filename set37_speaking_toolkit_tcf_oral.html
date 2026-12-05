@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set 37: Speaking Toolkit and TCF Oral</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f8f8f6;color:#1a1a1a;padding:16px;max-width:680px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.controls select,.controls button{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.controls button:hover{background:#f0f0ee}
+.btn-clear{color:#993C1D;border-color:#F5C4B3}.btn-clear:hover{background:#FAECE7}
+.stats{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat{background:#f0f0ee;border-radius:8px;padding:6px 12px;font-size:12px;color:#666}
+.stat span{font-weight:500;color:#1a1a1a;font-size:14px;display:block}
+.saved-badge{font-size:11px;color:#0F6E56;background:#E1F5EE;padding:3px 10px;border-radius:20px;display:none}
+.prog-bg{background:#e8e8e5;border-radius:4px;height:4px;margin-bottom:8px}
+.prog-fill{background:#1D9E75;height:4px;border-radius:4px;transition:width 0.3s}
+.counter{font-size:12px;color:#888;text-align:center;margin-bottom:10px}
+.card-wrap{margin-bottom:10px;cursor:pointer}
+.face{border-radius:12px;border:1px solid #e0e0dd;background:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;transition:opacity 0.15s}
+.face.hidden{display:none}
+.badges{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.b-beg{background:#EAF3DE;color:#27500A}
+.b-int{background:#FEF3C7;color:#92400E}
+.b-topic{background:#f0f0ee;color:#555;font-weight:400}
+.card-word{font-size:22px;font-weight:500;color:#1a1a1a;flex:1;display:flex;align-items:center;line-height:1.3}
+.card-hint{font-size:12px;color:#aaa;margin-top:8px}
+.card-trans{font-size:18px;font-weight:500;color:#1a1a1a}
+.card-note{font-size:13px;color:#555;margin-top:6px}
+.card-note-red{font-size:12px;color:#993C1D;background:#FAECE7;padding:4px 8px;border-radius:6px;margin-top:6px}
+.card-ex{font-size:13px;color:#888;font-style:italic;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0ee}
+.mark-row{display:none;gap:8px;margin-top:8px}
+.mark-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.listen{font-size:12px;padding:5px 10px;margin:8px 6px 0 0;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}.listen:hover{background:#f0f0ee}
+.btn-k{color:#0F6E56;border-color:#9FE1CB}.btn-k:hover{background:#E1F5EE}
+.btn-a{color:#993C1D;border-color:#F5C4B3}.btn-a:hover{background:#FAECE7}
+.nav-row{display:flex;gap:8px;margin-top:8px}
+.nav-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.nav-row button:hover{background:#f0f0ee}
+.done{text-align:center;padding:2rem 1rem;background:#fff;border-radius:12px;border:1px solid #e0e0dd}
+.done .big{font-size:44px;font-weight:500}
+.done .sub{font-size:14px;color:#888;margin:8px 0 20px}
+.done button{padding:8px 20px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:4px}
+.done button:hover{background:#f0f0ee}
+.dir-badge{font-size:11px;color:#888;text-align:right}
+.modal-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:12px;padding:20px;max-width:340px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,0.12)}
+.modal h3{font-size:15px;font-weight:500;margin-bottom:12px}
+.modal textarea{width:100%;height:80px;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;font-family:monospace;resize:none}
+.modal .modal-btns{display:flex;gap:8px;margin-top:10px}
+.modal .modal-btns button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.modal .modal-btns button:hover{background:#f0f0ee}
+.btn-import-apply{background:#EAF3DE!important;color:#27500A;border-color:#9FE1CB!important}
+</style>
+</head>
+<body>
+<h1>Set 37: Speaking Toolkit and TCF Oral</h1>
+<p class="subtitle">140 sentences · stalling and repair phrases · TCF Tâche 1 · Tâche 2 · Tâche 3 opinion frameworks</p>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3 id="modal-title">Export progress</h3>
+    <textarea id="modal-text" placeholder="Paste your code here..."></textarea>
+    <div class="modal-btns">
+      <button onclick="closeModal()">Cancel</button>
+      <button id="modal-action-btn" onclick="modalAction()">Copy code</button>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <select id="ftopic">
+    <option value="all">All topics</option>
+    <option value="stalling">Stalling, repair and clarifying</option>
+    <option value="tcf-t1">TCF Tâche 1: info, booking, negotiating</option>
+    <option value="tcf-t2">TCF Tâche 2: describing and monologue</option>
+    <option value="tcf-t3">TCF Tâche 3: opinion and debate</option>
+  </select>
+  <button onclick="shuffle()">Shuffle</button>
+  <button onclick="toggleDir()">Flip direction</button>
+  <button onclick="reviewAgain()" id="btn-review" style="display:none">Review practice (0)</button>
+  <button onclick="openExport()">Export</button>
+  <button onclick="openImport()">Import</button>
+  <button class="btn-clear" onclick="confirmClear()">Clear progress</button>
+</div>
+<span class="saved-badge" id="saved-badge">Progress saved</span>
+
+<div class="stats">
+  <div class="stat"><span id="st">0</span>total</div>
+  <div class="stat"><span id="sk">0</span>know it</div>
+  <div class="stat"><span id="sa">0</span>practice</div>
+  <div class="stat"><span id="sl">0</span>left</div>
+</div>
+
+<div class="prog-bg"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+<div class="counter" id="ctr">-</div>
+<div id="area"></div>
+
+<script>
+const DECK_ID='set37';
+const ALL=[
+{"f": "Laisse-moi réfléchir une seconde.", "e": "Let me think for a second.", "note": "Focus: imperative + moi; vous form: laissez-moi", "topic": "stalling", "diff": "beginner"},
+{"f": "Comment dire...", "e": "How can I put it...", "note": "Focus: filler", "topic": "stalling", "diff": "beginner"},
+{"f": "Je cherche le mot.", "e": "I'm looking for the word.", "note": "Focus: chercher + direct object", "topic": "stalling", "diff": "beginner"},
+{"f": "Je ne connais pas le mot en français.", "e": "I don't know the word in French.", "note": "Focus: connaître + noun", "topic": "stalling", "diff": "beginner"},
+{"f": "Comment on dit « stuck » en français ?", "e": "How do you say stuck in French?", "note": "Focus: on dit = people say", "topic": "stalling", "diff": "beginner"},
+{"f": "C'est quoi, le mot pour ça ?", "e": "What's the word for that?", "note": "Focus: spoken", "topic": "stalling", "diff": "beginner"},
+{"f": "Attends, je reformule.", "e": "Wait, let me rephrase.", "note": "Focus: reformuler", "topic": "stalling", "diff": "beginner"},
+{"f": "Autrement dit...", "e": "In other words...", "note": "Focus: connector", "topic": "stalling", "diff": "beginner"},
+{"f": "Ce que je veux dire, c'est que...", "e": "What I mean is...", "note": "Focus: ce que ... c'est que", "topic": "stalling", "diff": "beginner"},
+{"f": "Si j'ai bien compris...", "e": "If I understood correctly...", "note": "Focus: si + passé composé; adverb placement", "topic": "stalling", "diff": "intermediate"},
+{"f": "Désolé, j'ai perdu le fil.", "e": "Sorry, I lost my train of thought.", "note": "Focus: perdre le fil", "topic": "stalling", "diff": "beginner"},
+{"f": "J'en étais où ?", "e": "Where was I?", "note": "Focus: en être", "topic": "stalling", "diff": "beginner"},
+{"f": "Vous pouvez répéter la question, s'il vous plaît ?", "e": "Could you repeat the question, please?", "note": "Focus: répéter", "topic": "stalling", "diff": "beginner"},
+{"f": "Je n'ai pas saisi la dernière partie.", "e": "I didn't catch the last part.", "note": "Focus: adjective before noun (BANGS)", "topic": "stalling", "diff": "beginner"},
+{"f": "Vous pourriez parler un peu plus lentement ?", "e": "Could you speak a bit more slowly?", "note": "Focus: un peu plus", "topic": "stalling", "diff": "beginner"},
+{"f": "Ça veut dire quoi exactement ?", "e": "What exactly does that mean?", "note": "Focus: vouloir dire", "topic": "stalling", "diff": "beginner"},
+{"f": "Vous pouvez me donner un exemple ?", "e": "Can you give me an example?", "note": "Focus: donner à + me", "topic": "stalling", "diff": "beginner"},
+{"f": "Bonne question !", "e": "Good question!", "note": "Focus: bonne before noun", "topic": "stalling", "diff": "beginner"},
+{"f": "C'est une question difficile.", "e": "That's a tough question.", "note": "Focus: adjective after noun", "topic": "stalling", "diff": "beginner"},
+{"f": "Je n'y ai jamais pensé.", "e": "I've never thought about it.", "note": "Focus: penser à -> y; ne ... jamais", "topic": "stalling", "diff": "beginner"},
+{"f": "Honnêtement, je ne sais pas.", "e": "Honestly, I don't know.", "note": "Focus: savoir", "topic": "stalling", "diff": "beginner"},
+{"f": "Je ne suis pas sûr, mais je crois que oui.", "e": "I'm not sure, but I think so.", "note": "Focus: croire que oui", "topic": "stalling", "diff": "beginner"},
+{"f": "C'est un peu compliqué à expliquer.", "e": "It's a bit complicated to explain.", "note": "Focus: adjective + à + infinitive", "topic": "stalling", "diff": "beginner"},
+{"f": "Laisse-moi t'expliquer.", "e": "Let me explain.", "note": "Focus: imperative with pronoun", "topic": "stalling", "diff": "beginner"},
+{"f": "Bon, voyons voir.", "e": "Well, let's see.", "note": "Focus: filler", "topic": "stalling", "diff": "beginner"},
+{"f": "Comment est-ce que je pourrais dire ça ?", "e": "How should I say this?", "note": "Focus: conditionnel", "topic": "stalling", "diff": "intermediate"},
+{"f": "Pour être honnête...", "e": "To be honest...", "note": "Focus: pour + infinitive", "topic": "stalling", "diff": "beginner"},
+{"f": "En gros...", "e": "Basically...", "note": "Focus: filler", "topic": "stalling", "diff": "beginner"},
+{"f": "Enfin, je veux dire...", "e": "I mean...", "note": "Focus: self-correction", "topic": "stalling", "diff": "beginner"},
+{"f": "Pardon, je me suis trompé.", "e": "Sorry, I made a mistake.", "note": "Focus: se tromper", "topic": "stalling", "diff": "beginner"},
+{"f": "Je recommence.", "e": "Let me start over.", "note": "Focus: re- prefix", "topic": "stalling", "diff": "beginner"},
+{"f": "Excusez-moi, mon français n'est pas encore très bon.", "e": "Excuse me, my French isn't very good yet.", "note": "Focus: pas encore très", "topic": "stalling", "diff": "beginner"},
+{"f": "Est-ce que je peux répondre autrement ?", "e": "Can I answer in a different way?", "note": "Focus: autrement", "topic": "stalling", "diff": "beginner"},
+{"f": "Attends, je voudrais ajouter quelque chose.", "e": "Wait, I want to add something.", "note": "Focus: quelque chose", "topic": "stalling", "diff": "beginner"},
+{"f": "Une seconde, je réfléchis.", "e": "Just a second, I'm thinking.", "note": "Focus: réfléchir", "topic": "stalling", "diff": "beginner"},
+{"f": "C'est exactement ce que je voulais dire.", "e": "That's exactly what I wanted to say.", "note": "Focus: ce que + imparfait", "topic": "stalling", "diff": "intermediate"},
+{"f": "C'est difficile à dire.", "e": "It's hard to say.", "note": "Focus: difficile à + infinitive", "topic": "stalling", "diff": "beginner"},
+{"f": "Je vais le dire autrement.", "e": "Let me say it differently.", "note": "Focus: futur proche + le", "topic": "stalling", "diff": "beginner"},
+{"f": "Comment est-ce que ça se prononce ?", "e": "How do you pronounce this word?", "note": "Focus: se prononcer", "topic": "stalling", "diff": "beginner"},
+{"f": "Est-ce que je l'ai bien dit ?", "e": "Did I say that correctly?", "note": "Focus: adverb placement: bien", "topic": "stalling", "diff": "beginner"},
+{"f": "Bonjour, je m'appelle Gaurav et je suis originaire d'Inde.", "e": "Hello, my name is Gaurav and I'm originally from India.", "note": "Focus: originaire de", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Je suis ingénieur et je travaille dans la simulation.", "e": "I'm an engineer and I work in simulation.", "note": "Focus: no article before profession", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "J'habite à Toronto et j'aime bien cette ville.", "e": "I live in Toronto and I like the city.", "note": "Focus: aimer bien", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Pendant mon temps libre, je fais du sport et je lis.", "e": "In my free time, I play sports and I read.", "note": "Focus: faire du sport", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "J'appelle pour avoir des renseignements.", "e": "I'm calling to get some information.", "note": "Focus: des renseignements", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "J'ai vu votre annonce sur Internet.", "e": "I saw your ad on the internet.", "note": "Focus: annonce", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Est-ce que l'appartement est toujours disponible ?", "e": "Is the apartment still available?", "note": "Focus: toujours = still", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Combien coûte le loyer par mois ?", "e": "How much is the rent per month?", "note": "Focus: par mois", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Est-ce que les charges sont comprises ?", "e": "Are utilities included?", "note": "Focus: charges", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Est-ce que je peux le visiter cette semaine ?", "e": "Can I visit it this week?", "note": "Focus: visiter + le", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Quels sont les horaires d'ouverture ?", "e": "What are the opening hours?", "note": "Focus: quels", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Comment est-ce que je peux m'inscrire ?", "e": "How can I sign up?", "note": "Focus: s'inscrire", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Est-ce qu'il faut réserver à l'avance ?", "e": "Do I need to book in advance?", "note": "Focus: il faut", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Vous proposez une réduction pour les étudiants ?", "e": "Do you offer a discount for students?", "note": "Focus: proposer", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Est-ce qu'il est possible de payer en plusieurs fois ?", "e": "Is it possible to pay in installments?", "note": "Focus: en plusieurs fois", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Quel jour vous conviendrait le mieux ?", "e": "Which day would suit you best?", "note": "Focus: convenir; conditionnel", "topic": "tcf-t1", "diff": "intermediate"},
+{"f": "Je suis disponible mardi après-midi.", "e": "I'm available on Tuesday afternoon.", "note": "Focus: no article with a day", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Malheureusement, je ne peux pas venir ce jour-là.", "e": "Unfortunately, I can't come that day.", "note": "Focus: ce jour-là", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Est-ce qu'on pourrait le reporter à la semaine suivante ?", "e": "Could we move it to the following week?", "note": "Focus: reporter; suivante after noun", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Ça m'arrangerait parfaitement.", "e": "That would suit me perfectly.", "note": "Focus: arranger; conditionnel", "topic": "tcf-t1", "diff": "intermediate"},
+{"f": "Je préférerais qu'on se voie le matin.", "e": "I'd rather we meet in the morning.", "note": "Focus: préférer que + subjonctif", "topic": "tcf-t1", "diff": "intermediate"},
+{"f": "Est-ce qu'il serait possible de baisser le prix ?", "e": "Would it be possible to lower the price?", "note": "Focus: conditionnel", "topic": "tcf-t1", "diff": "intermediate"},
+{"f": "C'est un peu au-dessus de mon budget.", "e": "That's a bit above my budget.", "note": "Focus: au-dessus de", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Vous pouvez me faire un meilleur prix ?", "e": "Could you give me a better price?", "note": "Focus: faire un prix; meilleur", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "D'accord, je le prends.", "e": "Okay, I'll take it.", "note": "Focus: prendre + le", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Je vais y réfléchir et je vous tiens au courant.", "e": "I'll think about it and let you know.", "note": "Focus: tenir au courant", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Merci d'avoir pris le temps de me répondre.", "e": "Thank you for taking the time to answer me.", "note": "Focus: infinitif passé", "topic": "tcf-t1", "diff": "intermediate"},
+{"f": "Je vous écris au sujet d'un problème.", "e": "I'm writing to you about a problem.", "note": "Focus: au sujet de", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Je voudrais annuler ma réservation.", "e": "I'd like to cancel my reservation.", "note": "Focus: annuler", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Est-ce que je peux changer la date ?", "e": "Can I change the date?", "note": "Focus: changer + object", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Pourriez-vous m'envoyer une confirmation par e-mail ?", "e": "Could you send me a confirmation by email?", "note": "Focus: inversion; par e-mail", "topic": "tcf-t1", "diff": "intermediate"},
+{"f": "Vous avez d'autres options ?", "e": "Do you have any other options?", "note": "Focus: d'autres", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Qu'est-ce que vous me conseillez ?", "e": "What do you recommend?", "note": "Focus: conseiller", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Ça commence et ça finit à quelle heure ?", "e": "What time does it start and finish?", "note": "Focus: spoken question", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "À bientôt, bonne journée !", "e": "See you soon, have a good day!", "note": "Focus: closing", "topic": "tcf-t1", "diff": "beginner"},
+{"f": "Je vais vous parler d'un endroit que je connais bien.", "e": "I'm going to talk about a place I know well.", "note": "Focus: que relative", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Tout d'abord, j'aimerais décrire l'endroit.", "e": "First, I'd like to describe the place.", "note": "Focus: tout d'abord", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "C'est une grande ville située au nord.", "e": "It's a big city located in the north.", "note": "Focus: grande before noun; au nord", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Sur la photo, je vois une famille en train de déjeuner.", "e": "In the picture, I can see a family having lunch.", "note": "Focus: en train de", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Au premier plan, on voit un homme qui sourit.", "e": "In the foreground, I can see a man smiling.", "note": "Focus: qui + verb", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "À l'arrière-plan, il y a des arbres.", "e": "In the background, there are some trees.", "note": "Focus: il y a", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "À gauche, il y a une femme qui lit.", "e": "On the left, there's a woman reading.", "note": "Focus: qui + verb", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Ils ont l'air heureux.", "e": "They look happy.", "note": "Focus: avoir l'air", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "On dirait qu'ils sont en vacances.", "e": "It looks like they're on vacation.", "note": "Focus: on dirait que", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Je pense que c'est l'été parce qu'ils portent des shorts.", "e": "I think it's summer because they're wearing shorts.", "note": "Focus: parce que", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Ce que j'aime dans cet endroit, c'est l'ambiance.", "e": "What I like about this place is the atmosphere.", "note": "Focus: ce que", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Ce qui me frappe, c'est la couleur du ciel.", "e": "What strikes me is the color of the sky.", "note": "Focus: ce qui", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "D'abord, je vais parler des avantages, ensuite des inconvénients.", "e": "First I'll talk about the advantages, then the disadvantages.", "note": "Focus: d'abord / ensuite", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Un autre point important, c'est le coût.", "e": "Another important point is the cost.", "note": "Focus: adjective after noun", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "C'est pour ça que je pense que c'est une bonne solution.", "e": "That's why I think it's a good solution.", "note": "Focus: c'est pour ça que", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Pour résumer...", "e": "To sum up...", "note": "Focus: conclusion", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "En conclusion, je dirais que c'est une expérience positive.", "e": "In conclusion, I'd say it's a positive experience.", "note": "Focus: conditionnel", "topic": "tcf-t2", "diff": "intermediate"},
+{"f": "J'aimerais vous raconter un voyage inoubliable.", "e": "I'd like to tell you about an unforgettable trip.", "note": "Focus: raconter", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Ça s'est passé il y a quelques années.", "e": "It happened a few years ago.", "note": "Focus: se passer; il y a", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Je m'en souviens comme si c'était hier.", "e": "I remember it as if it were yesterday.", "note": "Focus: comme si + imparfait", "topic": "tcf-t2", "diff": "intermediate"},
+{"f": "C'était la première fois que j'allais dans ce pays.", "e": "It was the first time I was going to that country.", "note": "Focus: la première fois que + imparfait", "topic": "tcf-t2", "diff": "intermediate"},
+{"f": "Le plus surprenant, c'était l'accueil des gens.", "e": "The most surprising thing was the welcome from the people.", "note": "Focus: le plus + adjective", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Ça m'a beaucoup marqué.", "e": "It left a strong impression on me.", "note": "Focus: marquer", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "Je le recommanderais à tout le monde.", "e": "I would recommend it to everyone.", "note": "Focus: conditionnel", "topic": "tcf-t2", "diff": "intermediate"},
+{"f": "Voilà, c'est tout ce que je voulais dire.", "e": "That's all I wanted to say.", "note": "Focus: tout ce que", "topic": "tcf-t2", "diff": "beginner"},
+{"f": "À mon avis, les réseaux sociaux font plus de mal que de bien.", "e": "In my opinion, social media does more harm than good.", "note": "Focus: plus de ... que de", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Personnellement, je pense que le télétravail est préférable.", "e": "Personally, I think working from home is better.", "note": "Focus: je pense que + indicatif", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Je suis convaincu que l'éducation est la clé.", "e": "I'm convinced that education is the key.", "note": "Focus: être convaincu que", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Je suis d'accord avec cette idée.", "e": "I agree with this idea.", "note": "Focus: être d'accord", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Je suis tout à fait d'accord.", "e": "I completely agree.", "note": "Focus: tout à fait", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Je ne suis pas tout à fait d'accord.", "e": "I don't entirely agree.", "note": "Focus: ne pas tout à fait", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Moi, je vois les choses autrement.", "e": "I see things differently.", "note": "Focus: moi, je", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Vous avez raison, mais il ne faut pas oublier que ça coûte cher.", "e": "You're right, but we mustn't forget that it's expensive.", "note": "Focus: il ne faut pas = must not", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "D'un côté, c'est pratique ; de l'autre, c'est cher.", "e": "On the one hand it's practical; on the other hand it's expensive.", "note": "Focus: d'un côté / de l'autre", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Le principal avantage, c'est que ça fait gagner du temps.", "e": "The main advantage is that it saves time.", "note": "Focus: faire gagner du temps", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Le principal inconvénient, c'est le coût.", "e": "The main drawback is the cost.", "note": "Focus: principal before noun", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Ça dépend des gens.", "e": "It depends on the person.", "note": "Focus: dépendre de", "topic": "tcf-t3", "diff": "intermediate"},
+{"f": "Certains pensent que c'est une bonne idée, d'autres disent le contraire.", "e": "Some people think it's a good idea, others say the opposite.", "note": "Focus: certains / d'autres", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Par exemple, dans mon domaine, tout se fait sur ordinateur.", "e": "For example, in my field everything is done on a computer.", "note": "Focus: se faire (passive)", "topic": "tcf-t3", "diff": "intermediate"},
+{"f": "Un bon exemple, c'est le télétravail.", "e": "A good example is remote work.", "note": "Focus: bon before noun", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "De plus, ça permet de gagner du temps.", "e": "In addition, it saves time.", "note": "Focus: permettre de", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "En plus, c'est mieux pour l'environnement.", "e": "Besides, it's better for the environment.", "note": "Focus: mieux", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Cependant, il y a des risques.", "e": "However, there are risks.", "note": "Focus: connector", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Malgré tout, je pense que ça vaut le coup.", "e": "Even so, I think it's worth it.", "note": "Focus: valoir le coup", "topic": "tcf-t3", "diff": "intermediate"},
+{"f": "À cause de ça, beaucoup de gens préfèrent rester chez eux.", "e": "Because of that, many people prefer to stay home.", "note": "Focus: à cause de", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Grâce à la technologie, c'est plus facile.", "e": "Thanks to technology, it's easier.", "note": "Focus: grâce à", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Par conséquent, les prix ont augmenté.", "e": "As a result, prices have gone up.", "note": "Focus: augmenter + avoir", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Il est essentiel que le gouvernement agisse.", "e": "It's essential that the government acts.", "note": "Focus: subjonctif (agir)", "topic": "tcf-t3", "diff": "intermediate"},
+{"f": "On devrait investir davantage dans l'éducation.", "e": "We should invest more in education.", "note": "Focus: davantage", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Je pense qu'il faut trouver une solution.", "e": "I think we need to find a solution.", "note": "Focus: il faut", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Je ne pense pas que ce soit une bonne idée.", "e": "I don't think it's a good idea.", "note": "Focus: ne pas penser que + subjonctif", "topic": "tcf-t3", "diff": "intermediate"},
+{"f": "Il me semble que les jeunes passent trop de temps devant les écrans.", "e": "It seems to me that young people spend too much time on screens.", "note": "Focus: il me semble que", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "En ce qui me concerne, je préfère vivre en ville.", "e": "As far as I'm concerned, I prefer living in the city.", "note": "Focus: en ce qui me concerne", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "De mon point de vue, c'est un progrès.", "e": "From my point of view, it's progress.", "note": "Focus: point de vue", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Une chose est sûre : ça va changer nos habitudes.", "e": "One thing is certain: it will change our habits.", "note": "Focus: futur proche", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "C'est à double tranchant.", "e": "It's a double-edged sword.", "note": "Focus: idiom", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Ce n'est pas aussi simple que ça.", "e": "It's not as simple as that.", "note": "Focus: aussi ... que", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Beaucoup de jeunes préfèrent vivre en ville.", "e": "Many young people prefer to live in the city.", "note": "Focus: beaucoup de + pluriel", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Dans mon pays, c'est différent.", "e": "In my country, things are different.", "note": "Focus: dans mon pays", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "C'est une question d'habitude.", "e": "It's a matter of habit.", "note": "Focus: question de", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Les gens devraient faire plus attention.", "e": "People should pay more attention.", "note": "Focus: faire attention", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "C'est un point discutable.", "e": "That's a debatable point.", "note": "Focus: discutable", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Je dirais oui, mais à certaines conditions.", "e": "I'd say yes, but with conditions.", "note": "Focus: à certaines conditions", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "Tout bien considéré, je suis pour.", "e": "All things considered, I'm in favor.", "note": "Focus: être pour", "topic": "tcf-t3", "diff": "beginner"},
+{"f": "C'est pour ça que je suis contre.", "e": "That's why I'm against it.", "note": "Focus: être contre", "topic": "tcf-t3", "diff": "beginner"},
+];
+
+let deck=[],cur=0,flipped=false,showFR=false,known=new Set(),again=new Set();
+function saveProgress(){try{localStorage.setItem('fc_known_'+DECK_ID,JSON.stringify([...known]));localStorage.setItem('fc_again_'+DECK_ID,JSON.stringify([...again]));localStorage.setItem('fc_cur_'+DECK_ID,String(cur));localStorage.setItem('fc_dir_'+DECK_ID,showFR?'1':'0');localStorage.setItem('fc_topic_'+DECK_ID,document.getElementById('ftopic').value);showSaved();}catch(e){}}
+function loadProgress(){try{const t=localStorage.getItem('fc_topic_'+DECK_ID);if(t)document.getElementById('ftopic').value=t;const k=localStorage.getItem('fc_known_'+DECK_ID);const a=localStorage.getItem('fc_again_'+DECK_ID);const c=localStorage.getItem('fc_cur_'+DECK_ID);const d=localStorage.getItem('fc_dir_'+DECK_ID);if(k)known=new Set(JSON.parse(k));if(a)again=new Set(JSON.parse(a));if(c)cur=parseInt(c);if(d!==null)showFR=d==='1';}catch(e){}}
+function confirmClear(){if(confirm('Clear all saved progress for this set?')){try{['fc_known_','fc_again_','fc_cur_','fc_dir_','fc_topic_'].forEach(k=>localStorage.removeItem(k+DECK_ID));}catch(e){}known=new Set();again=new Set();cur=0;showFR=false;build();}}
+function pickVoice(){const vs=speechSynthesis.getVoices();const n=x=>(x.lang||'').replace('_','-').toLowerCase();return vs.find(x=>n(x)==='fr-fr')||vs.find(x=>n(x).startsWith('fr'));}
+function speak(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=r||1;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+let savedTimer=null;
+function showSaved(){const b=document.getElementById('saved-badge');if(b){b.style.display='inline';if(savedTimer)clearTimeout(savedTimer);savedTimer=setTimeout(()=>{b.style.display='none';},2000);}}
+function build(){const t=document.getElementById('ftopic').value;deck=ALL.filter(c=>t==='all'||c.topic===t);if(cur>=deck.length)cur=0;flipped=false;updateReviewBtn();render();updateStats();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}cur=0;flipped=false;saveProgress();render();updateStats();}
+function toggleDir(){showFR=!showFR;flipped=false;saveProgress();render();}
+function updateReviewBtn(){const btn=document.getElementById('btn-review');if(btn){if(again.size>0){btn.style.display='inline';btn.textContent='Review practice ('+again.size+')';}else{btn.style.display='none';}}}
+function reviewAgain(){deck=ALL.filter(c=>again.has(ALL.indexOf(c)));cur=0;flipped=false;render();updateStats();}
+function updateStats(){document.getElementById('st').textContent=deck.length;document.getElementById('sk').textContent=known.size;document.getElementById('sa').textContent=again.size;document.getElementById('sl').textContent=Math.max(0,deck.length-cur);const p=deck.length?Math.round((cur/deck.length)*100):0;document.getElementById('prog').style.width=p+'%';document.getElementById('ctr').textContent=deck.length?'Card '+(cur+1)+' of '+deck.length:'No cards';updateReviewBtn();}
+function render(){
+  const a=document.getElementById('area');
+  if(!deck.length){a.innerHTML='<p style="color:#888;padding:1rem 0">No cards for this filter.</p>';return;}
+  if(cur>=deck.length){const k=known.size,ag=again.size;a.innerHTML=`<div class="done"><div class="big">${k}/${deck.length}</div><div class="sub">You knew ${k} - ${ag} marked for practice.</div><button onclick="build()">Restart</button></div>`;return;}
+  const c=deck[cur];
+  const idx=ALL.indexOf(c);
+  const isKnown=known.has(idx);const isAgain=again.has(idx);
+  const statusDot=isKnown?'<span style="font-size:11px;color:#0F6E56">✓ know it</span>':isAgain?'<span style="font-size:11px;color:#993C1D">↻ practice</span>':'';
+  const diffClass=c.diff==='intermediate'?'b-int':'b-beg';
+  const frontText=showFR?c.f:c.e;
+  const backMeaning=showFR?c.e:c.f;
+  const isWarning=c.f.startsWith('⚠');
+  a.innerHTML=`<div class="card-wrap" onclick="flip()">
+    <div class="face front" id="face-front">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span><span class="badge ${diffClass}">${c.diff}</span>${statusDot}</div><div class="card-word">${frontText}</div>${showFR?`<button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>`:''}<div class="card-hint">tap to reveal</div></div>
+      <div class="dir-badge">${showFR?'FR → EN':'EN → FR'}</div>
+    </div>
+    <div class="face back hidden" id="face-back">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span></div><div class="card-trans">${backMeaning}</div><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>${c.note?`<div class="${isWarning?'card-note-red':'card-note'}">${c.note}</div>`:''}${c.ex?`<div class="card-ex">${c.ex}</div>`:''}</div>
+    </div>
+  </div>
+  <div class="mark-row" id="mr"><button class="btn-a" onclick="markA()">Practice again</button><button class="btn-k" onclick="markK()">Know it</button></div>
+  <div class="nav-row"><button onclick="prev()">&#8592; Back</button><button onclick="next()">Next &#8594;</button></div>`;
+  updateStats();
+}
+function flip(){flipped=!flipped;document.getElementById('face-front').classList.toggle('hidden',flipped);document.getElementById('face-back').classList.toggle('hidden',!flipped);document.getElementById('mr').style.display=flipped?'flex':'none';}
+function markK(){const idx=ALL.indexOf(deck[cur]);known.add(idx);again.delete(idx);saveProgress();next();}
+function markA(){const idx=ALL.indexOf(deck[cur]);again.add(idx);known.delete(idx);saveProgress();next();}
+function next(){flipped=false;cur=Math.min(cur+1,deck.length);saveProgress();render();}
+function prev(){flipped=false;cur=Math.max(cur-1,0);saveProgress();render();}
+document.getElementById('ftopic').addEventListener('change',()=>{known=new Set();again=new Set();cur=0;saveProgress();build();});
+loadProgress();build();
+let _modalMode='export';
+function openExport(){_modalMode='export';const data={known:[...known],again:[...again],cur,dir:showFR};const code=btoa(JSON.stringify(data));document.getElementById('modal-title').textContent='Export progress';document.getElementById('modal-text').value=code;document.getElementById('modal-text').readOnly=true;document.getElementById('modal-action-btn').textContent='Copy code';document.getElementById('modal-action-btn').className='';document.getElementById('modal-bg').classList.add('open');}
+function openImport(){_modalMode='import';document.getElementById('modal-title').textContent='Import progress';document.getElementById('modal-text').value='';document.getElementById('modal-text').readOnly=false;document.getElementById('modal-text').placeholder='Paste your code here...';document.getElementById('modal-action-btn').textContent='Apply code';document.getElementById('modal-action-btn').className='btn-import-apply';document.getElementById('modal-bg').classList.add('open');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function modalAction(){
+  if(_modalMode==='export'){const t=document.getElementById('modal-text');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);});}catch(e){document.execCommand('copy');document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);}}
+  else{const code=document.getElementById('modal-text').value.trim();try{const data=JSON.parse(atob(code));if(data.known)known=new Set(data.known);if(data.again)again=new Set(data.again);if(typeof data.cur==='number')cur=data.cur;if(typeof data.dir==='boolean')showFR=data.dir;saveProgress();closeModal();build();}catch(e){alert('Invalid code - please check and try again.');}}
+}
+</script>
+</body>
+</html>

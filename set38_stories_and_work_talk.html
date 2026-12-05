@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set 38: Stories and Work Talk</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f8f8f6;color:#1a1a1a;padding:16px;max-width:680px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.controls select,.controls button{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.controls button:hover{background:#f0f0ee}
+.btn-clear{color:#993C1D;border-color:#F5C4B3}.btn-clear:hover{background:#FAECE7}
+.stats{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat{background:#f0f0ee;border-radius:8px;padding:6px 12px;font-size:12px;color:#666}
+.stat span{font-weight:500;color:#1a1a1a;font-size:14px;display:block}
+.saved-badge{font-size:11px;color:#0F6E56;background:#E1F5EE;padding:3px 10px;border-radius:20px;display:none}
+.prog-bg{background:#e8e8e5;border-radius:4px;height:4px;margin-bottom:8px}
+.prog-fill{background:#1D9E75;height:4px;border-radius:4px;transition:width 0.3s}
+.counter{font-size:12px;color:#888;text-align:center;margin-bottom:10px}
+.card-wrap{margin-bottom:10px;cursor:pointer}
+.face{border-radius:12px;border:1px solid #e0e0dd;background:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;transition:opacity 0.15s}
+.face.hidden{display:none}
+.badges{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.b-beg{background:#EAF3DE;color:#27500A}
+.b-int{background:#FEF3C7;color:#92400E}
+.b-topic{background:#f0f0ee;color:#555;font-weight:400}
+.card-word{font-size:22px;font-weight:500;color:#1a1a1a;flex:1;display:flex;align-items:center;line-height:1.3}
+.card-hint{font-size:12px;color:#aaa;margin-top:8px}
+.card-trans{font-size:18px;font-weight:500;color:#1a1a1a}
+.card-note{font-size:13px;color:#555;margin-top:6px}
+.card-note-red{font-size:12px;color:#993C1D;background:#FAECE7;padding:4px 8px;border-radius:6px;margin-top:6px}
+.card-ex{font-size:13px;color:#888;font-style:italic;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0ee}
+.mark-row{display:none;gap:8px;margin-top:8px}
+.mark-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.listen{font-size:12px;padding:5px 10px;margin:8px 6px 0 0;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}.listen:hover{background:#f0f0ee}
+.btn-k{color:#0F6E56;border-color:#9FE1CB}.btn-k:hover{background:#E1F5EE}
+.btn-a{color:#993C1D;border-color:#F5C4B3}.btn-a:hover{background:#FAECE7}
+.nav-row{display:flex;gap:8px;margin-top:8px}
+.nav-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.nav-row button:hover{background:#f0f0ee}
+.done{text-align:center;padding:2rem 1rem;background:#fff;border-radius:12px;border:1px solid #e0e0dd}
+.done .big{font-size:44px;font-weight:500}
+.done .sub{font-size:14px;color:#888;margin:8px 0 20px}
+.done button{padding:8px 20px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:4px}
+.done button:hover{background:#f0f0ee}
+.dir-badge{font-size:11px;color:#888;text-align:right}
+.modal-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:12px;padding:20px;max-width:340px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,0.12)}
+.modal h3{font-size:15px;font-weight:500;margin-bottom:12px}
+.modal textarea{width:100%;height:80px;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;font-family:monospace;resize:none}
+.modal .modal-btns{display:flex;gap:8px;margin-top:10px}
+.modal .modal-btns button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.modal .modal-btns button:hover{background:#f0f0ee}
+.btn-import-apply{background:#EAF3DE!important;color:#27500A;border-color:#9FE1CB!important}
+</style>
+</head>
+<body>
+<h1>Set 38: Stories and Work Talk</h1>
+<p class="subtitle">75 sentences · telling stories in the past · presales and customer talk · complaints and apologies</p>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3 id="modal-title">Export progress</h3>
+    <textarea id="modal-text" placeholder="Paste your code here..."></textarea>
+    <div class="modal-btns">
+      <button onclick="closeModal()">Cancel</button>
+      <button id="modal-action-btn" onclick="modalAction()">Copy code</button>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <select id="ftopic">
+    <option value="all">All topics</option>
+    <option value="story">Telling stories (past tenses)</option>
+    <option value="presales">Presales, demos and work emails</option>
+    <option value="complaints">Complaints and apologies</option>
+  </select>
+  <button onclick="shuffle()">Shuffle</button>
+  <button onclick="toggleDir()">Flip direction</button>
+  <button onclick="reviewAgain()" id="btn-review" style="display:none">Review practice (0)</button>
+  <button onclick="openExport()">Export</button>
+  <button onclick="openImport()">Import</button>
+  <button class="btn-clear" onclick="confirmClear()">Clear progress</button>
+</div>
+<span class="saved-badge" id="saved-badge">Progress saved</span>
+
+<div class="stats">
+  <div class="stat"><span id="st">0</span>total</div>
+  <div class="stat"><span id="sk">0</span>know it</div>
+  <div class="stat"><span id="sa">0</span>practice</div>
+  <div class="stat"><span id="sl">0</span>left</div>
+</div>
+
+<div class="prog-bg"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+<div class="counter" id="ctr">-</div>
+<div id="area"></div>
+
+<script>
+const DECK_ID='set38';
+const ALL=[
+{"f": "Un jour, je me promenais quand il s'est mis à pleuvoir.", "e": "One day, I was walking when it started to rain.", "note": "Focus: imparfait + passé composé; se mettre à", "topic": "story", "diff": "intermediate"},
+{"f": "À ce moment-là, mon téléphone a sonné.", "e": "At that moment, my phone rang.", "note": "Focus: passé composé", "topic": "story", "diff": "intermediate"},
+{"f": "Il était tôt et les rues étaient vides.", "e": "It was early and the streets were empty.", "note": "Focus: imparfait description", "topic": "story", "diff": "intermediate"},
+{"f": "J'étais fatigué, alors j'ai décidé de rentrer.", "e": "I was tired, so I decided to go home.", "note": "Focus: décider de", "topic": "story", "diff": "beginner"},
+{"f": "Tout à coup, j'ai réalisé que j'avais oublié mon portefeuille.", "e": "Suddenly, I realized I had forgotten my wallet.", "note": "Focus: plus-que-parfait", "topic": "story", "diff": "intermediate"},
+{"f": "J'ai couru aussi vite que possible.", "e": "I ran as fast as I could.", "note": "Focus: aussi ... que possible", "topic": "story", "diff": "beginner"},
+{"f": "Quand je suis arrivé, le magasin était déjà fermé.", "e": "When I arrived, the shop was already closed.", "note": "Focus: déjà", "topic": "story", "diff": "beginner"},
+{"f": "Je n'avais jamais rien vu de pareil.", "e": "I had never seen anything like it.", "note": "Focus: plus-que-parfait; rien de pareil", "topic": "story", "diff": "intermediate"},
+{"f": "Tout a commencé quand j'ai rencontré un ami dans le train.", "e": "It all started when I met a friend on the train.", "note": "Focus: passé composé", "topic": "story", "diff": "intermediate"},
+{"f": "Pendant ce temps, mon ami m'attendait dehors.", "e": "Meanwhile, my friend was waiting for me outside.", "note": "Focus: imparfait", "topic": "story", "diff": "intermediate"},
+{"f": "Au bout d'un moment, on a décidé de partir.", "e": "After a while, we decided to leave.", "note": "Focus: au bout de", "topic": "story", "diff": "beginner"},
+{"f": "Finalement, tout s'est bien passé.", "e": "In the end, everything went well.", "note": "Focus: se passer bien", "topic": "story", "diff": "beginner"},
+{"f": "Ensuite, je me suis rendu compte que c'était une erreur.", "e": "Then I realized it was a mistake.", "note": "Focus: se rendre compte que", "topic": "story", "diff": "intermediate"},
+{"f": "Je venais d'atterrir quand j'ai reçu le message.", "e": "I had just landed when I got the message.", "note": "Focus: venir de (imparfait); recevoir", "topic": "story", "diff": "intermediate"},
+{"f": "J'étais tellement fatigué que je me suis endormi tout de suite.", "e": "I was so tired that I fell asleep right away.", "note": "Focus: tellement ... que", "topic": "story", "diff": "beginner"},
+{"f": "Ce jour-là, j'ai rencontré quelqu'un d'intéressant.", "e": "That day, I met someone interesting.", "note": "Focus: quelqu'un de + adjective", "topic": "story", "diff": "beginner"},
+{"f": "Je ne connaissais personne, alors je me suis présenté.", "e": "I didn't know anyone, so I introduced myself.", "note": "Focus: ne ... personne", "topic": "story", "diff": "beginner"},
+{"f": "On a commencé à discuter et on ne s'est plus arrêtés.", "e": "We started talking and we didn't stop anymore.", "note": "Focus: ne ... plus", "topic": "story", "diff": "beginner"},
+{"f": "Je devais partir à dix-huit heures.", "e": "I was supposed to leave at six.", "note": "Focus: devoir (imparfait) = was supposed to", "topic": "story", "diff": "intermediate"},
+{"f": "Mais mon vol a été annulé.", "e": "But my flight was canceled.", "note": "Focus: passive passé composé", "topic": "story", "diff": "intermediate"},
+{"f": "Alors j'ai dû trouver une autre solution.", "e": "So I had to find another solution.", "note": "Focus: devoir (passé composé) = had to", "topic": "story", "diff": "intermediate"},
+{"f": "Je n'en revenais pas.", "e": "I couldn't believe it.", "note": "Focus: ne pas en revenir", "topic": "story", "diff": "intermediate"},
+{"f": "C'était un vrai bazar.", "e": "It was a real mess.", "note": "Focus: vrai before noun", "topic": "story", "diff": "beginner"},
+{"f": "Heureusement, un inconnu m'a aidé.", "e": "Luckily, a stranger helped me.", "note": "Focus: heureusement", "topic": "story", "diff": "beginner"},
+{"f": "Malheureusement, il était trop tard.", "e": "Unfortunately, it was too late.", "note": "Focus: il était trop tard", "topic": "story", "diff": "beginner"},
+{"f": "Avec le recul, je pense que c'était une bonne leçon.", "e": "Looking back, I think it was a good lesson.", "note": "Focus: avec le recul", "topic": "story", "diff": "beginner"},
+{"f": "J'ai beaucoup appris de cette expérience.", "e": "I learned a lot from that experience.", "note": "Focus: adverb placement: beaucoup", "topic": "story", "diff": "beginner"},
+{"f": "Depuis, je fais plus attention.", "e": "Since then, I've been more careful.", "note": "Focus: depuis", "topic": "story", "diff": "beginner"},
+{"f": "Il faisait beau et on passait un super moment.", "e": "The weather was beautiful and we were having a great time.", "note": "Focus: imparfait", "topic": "story", "diff": "intermediate"},
+{"f": "J'étais sur le point de partir quand il m'a appelé.", "e": "I was about to leave when he called me.", "note": "Focus: être sur le point de", "topic": "story", "diff": "beginner"},
+{"f": "Je me suis levé tôt, j'ai pris une douche et je suis parti.", "e": "I got up early, took a shower and left.", "note": "Focus: sequence of passé composé", "topic": "story", "diff": "intermediate"},
+{"f": "On a passé toute la journée à la plage.", "e": "We spent the whole day at the beach.", "note": "Focus: toute la journée", "topic": "story", "diff": "beginner"},
+{"f": "C'était le meilleur jour de ma vie.", "e": "It was the best day of my life.", "note": "Focus: le meilleur", "topic": "story", "diff": "beginner"},
+{"f": "Je n'oublierai jamais ce moment.", "e": "I'll never forget that moment.", "note": "Focus: futur simple; ne ... jamais", "topic": "story", "diff": "intermediate"},
+{"f": "Bref, voilà comment ça s'est passé.", "e": "Anyway, that's how it happened.", "note": "Focus: bref", "topic": "story", "diff": "beginner"},
+{"f": "Je vais vous montrer comment ça marche.", "e": "Let me show you how it works.", "note": "Focus: futur proche", "topic": "presales", "diff": "beginner"},
+{"f": "Cet outil fait gagner beaucoup de temps.", "e": "This tool saves a lot of time.", "note": "Focus: faire gagner du temps", "topic": "presales", "diff": "beginner"},
+{"f": "Je partage mon écran.", "e": "Let me share my screen.", "note": "Focus: partager", "topic": "presales", "diff": "beginner"},
+{"f": "Vous voyez mon écran ?", "e": "Can you see my screen?", "note": "Focus: voir", "topic": "presales", "diff": "beginner"},
+{"f": "Je vais vous présenter les résultats pas à pas.", "e": "I'll walk you through the results.", "note": "Focus: pas à pas", "topic": "presales", "diff": "beginner"},
+{"f": "Comme vous le voyez sur ce graphique, la pression augmente.", "e": "As you can see on this graph, the pressure goes up.", "note": "Focus: comme vous le voyez", "topic": "presales", "diff": "beginner"},
+{"f": "Le principal avantage de cette méthode, c'est la rapidité.", "e": "The main advantage of this method is speed.", "note": "Focus: principal before noun", "topic": "presales", "diff": "beginner"},
+{"f": "Cette simulation est beaucoup plus rapide qu'avant.", "e": "This simulation is much faster than before.", "note": "Focus: beaucoup plus ... que", "topic": "presales", "diff": "beginner"},
+{"f": "Quels sont vos principaux défis ?", "e": "What are your main challenges?", "note": "Focus: principaux before noun", "topic": "presales", "diff": "beginner"},
+{"f": "Quel objectif cherchez-vous à atteindre ?", "e": "What goal are you trying to reach?", "note": "Focus: chercher à; inversion", "topic": "presales", "diff": "intermediate"},
+{"f": "Je comprends votre inquiétude.", "e": "I understand your concern.", "note": "Focus: comprendre", "topic": "presales", "diff": "beginner"},
+{"f": "C'est une remarque juste.", "e": "That's a fair point.", "note": "Focus: juste after noun", "topic": "presales", "diff": "beginner"},
+{"f": "On peut l'adapter à vos besoins.", "e": "We can adapt it to your needs.", "note": "Focus: adapter à", "topic": "presales", "diff": "beginner"},
+{"f": "C'est compatible avec votre système actuel.", "e": "It's compatible with your current system.", "note": "Focus: actuel after noun", "topic": "presales", "diff": "beginner"},
+{"f": "Nous proposons un support technique.", "e": "We offer technical support.", "note": "Focus: proposer", "topic": "presales", "diff": "beginner"},
+{"f": "Je vous envoie la documentation.", "e": "I'll send you the documentation.", "note": "Focus: present for near future", "topic": "presales", "diff": "beginner"},
+{"f": "Je reviens vers vous d'ici demain.", "e": "I'll get back to you by tomorrow.", "note": "Focus: revenir vers quelqu'un", "topic": "presales", "diff": "beginner"},
+{"f": "Je vérifie avec mon équipe et je vous tiens au courant.", "e": "I'll check with my team and keep you posted.", "note": "Focus: tenir au courant", "topic": "presales", "diff": "beginner"},
+{"f": "Vous avez des questions jusqu'ici ?", "e": "Do you have any questions so far?", "note": "Focus: jusqu'ici", "topic": "presales", "diff": "beginner"},
+{"f": "Dites-moi si quelque chose n'est pas clair.", "e": "Let me know if anything is unclear.", "note": "Focus: imperative vous", "topic": "presales", "diff": "beginner"},
+{"f": "Merci de votre confiance.", "e": "Thank you for your trust.", "note": "Focus: merci de", "topic": "presales", "diff": "beginner"},
+{"f": "Je reviens vers vous suite à notre dernière réunion.", "e": "I'm following up on our last meeting.", "note": "Focus: suite à", "topic": "presales", "diff": "beginner"},
+{"f": "Veuillez trouver ci-joint le document.", "e": "Please find the attached file.", "note": "Focus: formal email", "topic": "presales", "diff": "beginner"},
+{"f": "Je reste à votre disposition.", "e": "I remain at your disposal.", "note": "Focus: formal email closing", "topic": "presales", "diff": "beginner"},
+{"f": "Cordialement.", "e": "Best regards.", "note": "Focus: email closing", "topic": "presales", "diff": "beginner"},
+{"f": "Est-ce qu'on pourrait planifier un appel la semaine prochaine ?", "e": "Could we schedule a call next week?", "note": "Focus: conditionnel", "topic": "presales", "diff": "intermediate"},
+{"f": "Le budget est un facteur clé.", "e": "The budget is a key factor.", "note": "Focus: facteur clé", "topic": "presales", "diff": "beginner"},
+{"f": "On travaille là-dessus depuis des mois.", "e": "We've been working on this for months.", "note": "Focus: depuis + present", "topic": "presales", "diff": "beginner"},
+{"f": "Je suis l'interlocuteur technique pour ce projet.", "e": "I'm the technical contact for this project.", "note": "Focus: interlocuteur", "topic": "presales", "diff": "beginner"},
+{"f": "Je peux répondre à toutes vos questions techniques.", "e": "I can answer all your technical questions.", "note": "Focus: toutes + adjective after noun", "topic": "presales", "diff": "beginner"},
+{"f": "J'ai reçu la mauvaise commande.", "e": "I received the wrong order.", "note": "Focus: mauvais before noun", "topic": "complaints", "diff": "beginner"},
+{"f": "On m'a facturé deux fois.", "e": "I was charged twice.", "note": "Focus: on = passive", "topic": "complaints", "diff": "intermediate"},
+{"f": "Je voudrais parler à un responsable.", "e": "I'd like to speak to a manager.", "note": "Focus: parler à", "topic": "complaints", "diff": "beginner"},
+{"f": "Je voudrais être remboursé.", "e": "I'd like a refund.", "note": "Focus: être remboursé", "topic": "complaints", "diff": "beginner"},
+{"f": "C'est inacceptable.", "e": "This is unacceptable.", "note": "Focus: adjective", "topic": "complaints", "diff": "beginner"},
+{"f": "Ça fait une heure que j'attends.", "e": "I've been waiting for an hour.", "note": "Focus: ça fait ... que", "topic": "complaints", "diff": "beginner"},
+{"f": "Je suis désolé pour le dérangement.", "e": "I'm sorry for the inconvenience.", "note": "Focus: désolé pour", "topic": "complaints", "diff": "beginner"},
+{"f": "Je vous prie de m'excuser pour le retard.", "e": "Please excuse the delay.", "note": "Focus: formal", "topic": "complaints", "diff": "beginner"},
+{"f": "Vous pouvez régler ça rapidement ?", "e": "Can you fix it quickly?", "note": "Focus: adverb after verb", "topic": "complaints", "diff": "beginner"},
+{"f": "Merci pour votre aide, c'est très gentil.", "e": "Thanks for your help, that's very kind.", "note": "Focus: gentil", "topic": "complaints", "diff": "beginner"},
+];
+
+let deck=[],cur=0,flipped=false,showFR=false,known=new Set(),again=new Set();
+function saveProgress(){try{localStorage.setItem('fc_known_'+DECK_ID,JSON.stringify([...known]));localStorage.setItem('fc_again_'+DECK_ID,JSON.stringify([...again]));localStorage.setItem('fc_cur_'+DECK_ID,String(cur));localStorage.setItem('fc_dir_'+DECK_ID,showFR?'1':'0');localStorage.setItem('fc_topic_'+DECK_ID,document.getElementById('ftopic').value);showSaved();}catch(e){}}
+function loadProgress(){try{const t=localStorage.getItem('fc_topic_'+DECK_ID);if(t)document.getElementById('ftopic').value=t;const k=localStorage.getItem('fc_known_'+DECK_ID);const a=localStorage.getItem('fc_again_'+DECK_ID);const c=localStorage.getItem('fc_cur_'+DECK_ID);const d=localStorage.getItem('fc_dir_'+DECK_ID);if(k)known=new Set(JSON.parse(k));if(a)again=new Set(JSON.parse(a));if(c)cur=parseInt(c);if(d!==null)showFR=d==='1';}catch(e){}}
+function confirmClear(){if(confirm('Clear all saved progress for this set?')){try{['fc_known_','fc_again_','fc_cur_','fc_dir_','fc_topic_'].forEach(k=>localStorage.removeItem(k+DECK_ID));}catch(e){}known=new Set();again=new Set();cur=0;showFR=false;build();}}
+function pickVoice(){const vs=speechSynthesis.getVoices();const n=x=>(x.lang||'').replace('_','-').toLowerCase();return vs.find(x=>n(x)==='fr-fr')||vs.find(x=>n(x).startsWith('fr'));}
+function speak(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=r||1;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+let savedTimer=null;
+function showSaved(){const b=document.getElementById('saved-badge');if(b){b.style.display='inline';if(savedTimer)clearTimeout(savedTimer);savedTimer=setTimeout(()=>{b.style.display='none';},2000);}}
+function build(){const t=document.getElementById('ftopic').value;deck=ALL.filter(c=>t==='all'||c.topic===t);if(cur>=deck.length)cur=0;flipped=false;updateReviewBtn();render();updateStats();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}cur=0;flipped=false;saveProgress();render();updateStats();}
+function toggleDir(){showFR=!showFR;flipped=false;saveProgress();render();}
+function updateReviewBtn(){const btn=document.getElementById('btn-review');if(btn){if(again.size>0){btn.style.display='inline';btn.textContent='Review practice ('+again.size+')';}else{btn.style.display='none';}}}
+function reviewAgain(){deck=ALL.filter(c=>again.has(ALL.indexOf(c)));cur=0;flipped=false;render();updateStats();}
+function updateStats(){document.getElementById('st').textContent=deck.length;document.getElementById('sk').textContent=known.size;document.getElementById('sa').textContent=again.size;document.getElementById('sl').textContent=Math.max(0,deck.length-cur);const p=deck.length?Math.round((cur/deck.length)*100):0;document.getElementById('prog').style.width=p+'%';document.getElementById('ctr').textContent=deck.length?'Card '+(cur+1)+' of '+deck.length:'No cards';updateReviewBtn();}
+function render(){
+  const a=document.getElementById('area');
+  if(!deck.length){a.innerHTML='<p style="color:#888;padding:1rem 0">No cards for this filter.</p>';return;}
+  if(cur>=deck.length){const k=known.size,ag=again.size;a.innerHTML=`<div class="done"><div class="big">${k}/${deck.length}</div><div class="sub">You knew ${k} - ${ag} marked for practice.</div><button onclick="build()">Restart</button></div>`;return;}
+  const c=deck[cur];
+  const idx=ALL.indexOf(c);
+  const isKnown=known.has(idx);const isAgain=again.has(idx);
+  const statusDot=isKnown?'<span style="font-size:11px;color:#0F6E56">✓ know it</span>':isAgain?'<span style="font-size:11px;color:#993C1D">↻ practice</span>':'';
+  const diffClass=c.diff==='intermediate'?'b-int':'b-beg';
+  const frontText=showFR?c.f:c.e;
+  const backMeaning=showFR?c.e:c.f;
+  const isWarning=c.f.startsWith('⚠');
+  a.innerHTML=`<div class="card-wrap" onclick="flip()">
+    <div class="face front" id="face-front">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span><span class="badge ${diffClass}">${c.diff}</span>${statusDot}</div><div class="card-word">${frontText}</div>${showFR?`<button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>`:''}<div class="card-hint">tap to reveal</div></div>
+      <div class="dir-badge">${showFR?'FR → EN':'EN → FR'}</div>
+    </div>
+    <div class="face back hidden" id="face-back">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span></div><div class="card-trans">${backMeaning}</div><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>${c.note?`<div class="${isWarning?'card-note-red':'card-note'}">${c.note}</div>`:''}${c.ex?`<div class="card-ex">${c.ex}</div>`:''}</div>
+    </div>
+  </div>
+  <div class="mark-row" id="mr"><button class="btn-a" onclick="markA()">Practice again</button><button class="btn-k" onclick="markK()">Know it</button></div>
+  <div class="nav-row"><button onclick="prev()">&#8592; Back</button><button onclick="next()">Next &#8594;</button></div>`;
+  updateStats();
+}
+function flip(){flipped=!flipped;document.getElementById('face-front').classList.toggle('hidden',flipped);document.getElementById('face-back').classList.toggle('hidden',!flipped);document.getElementById('mr').style.display=flipped?'flex':'none';}
+function markK(){const idx=ALL.indexOf(deck[cur]);known.add(idx);again.delete(idx);saveProgress();next();}
+function markA(){const idx=ALL.indexOf(deck[cur]);again.add(idx);known.delete(idx);saveProgress();next();}
+function next(){flipped=false;cur=Math.min(cur+1,deck.length);saveProgress();render();}
+function prev(){flipped=false;cur=Math.max(cur-1,0);saveProgress();render();}
+document.getElementById('ftopic').addEventListener('change',()=>{known=new Set();again=new Set();cur=0;saveProgress();build();});
+loadProgress();build();
+let _modalMode='export';
+function openExport(){_modalMode='export';const data={known:[...known],again:[...again],cur,dir:showFR};const code=btoa(JSON.stringify(data));document.getElementById('modal-title').textContent='Export progress';document.getElementById('modal-text').value=code;document.getElementById('modal-text').readOnly=true;document.getElementById('modal-action-btn').textContent='Copy code';document.getElementById('modal-action-btn').className='';document.getElementById('modal-bg').classList.add('open');}
+function openImport(){_modalMode='import';document.getElementById('modal-title').textContent='Import progress';document.getElementById('modal-text').value='';document.getElementById('modal-text').readOnly=false;document.getElementById('modal-text').placeholder='Paste your code here...';document.getElementById('modal-action-btn').textContent='Apply code';document.getElementById('modal-action-btn').className='btn-import-apply';document.getElementById('modal-bg').classList.add('open');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function modalAction(){
+  if(_modalMode==='export'){const t=document.getElementById('modal-text');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);});}catch(e){document.execCommand('copy');document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);}}
+  else{const code=document.getElementById('modal-text').value.trim();try{const data=JSON.parse(atob(code));if(data.known)known=new Set(data.known);if(data.again)again=new Set(data.again);if(typeof data.cur==='number')cur=data.cur;if(typeof data.dir==='boolean')showFR=data.dir;saveProgress();closeModal();build();}catch(e){alert('Invalid code - please check and try again.');}}
+}
+</script>
+</body>
+</html>

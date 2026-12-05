@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set 36: Sentences About Me</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f8f8f6;color:#1a1a1a;padding:16px;max-width:680px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.controls select,.controls button{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.controls button:hover{background:#f0f0ee}
+.btn-clear{color:#993C1D;border-color:#F5C4B3}.btn-clear:hover{background:#FAECE7}
+.stats{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat{background:#f0f0ee;border-radius:8px;padding:6px 12px;font-size:12px;color:#666}
+.stat span{font-weight:500;color:#1a1a1a;font-size:14px;display:block}
+.saved-badge{font-size:11px;color:#0F6E56;background:#E1F5EE;padding:3px 10px;border-radius:20px;display:none}
+.prog-bg{background:#e8e8e5;border-radius:4px;height:4px;margin-bottom:8px}
+.prog-fill{background:#1D9E75;height:4px;border-radius:4px;transition:width 0.3s}
+.counter{font-size:12px;color:#888;text-align:center;margin-bottom:10px}
+.card-wrap{margin-bottom:10px;cursor:pointer}
+.face{border-radius:12px;border:1px solid #e0e0dd;background:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;transition:opacity 0.15s}
+.face.hidden{display:none}
+.badges{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.b-beg{background:#EAF3DE;color:#27500A}
+.b-int{background:#FEF3C7;color:#92400E}
+.b-topic{background:#f0f0ee;color:#555;font-weight:400}
+.card-word{font-size:22px;font-weight:500;color:#1a1a1a;flex:1;display:flex;align-items:center;line-height:1.3}
+.card-hint{font-size:12px;color:#aaa;margin-top:8px}
+.card-trans{font-size:18px;font-weight:500;color:#1a1a1a}
+.card-note{font-size:13px;color:#555;margin-top:6px}
+.card-note-red{font-size:12px;color:#993C1D;background:#FAECE7;padding:4px 8px;border-radius:6px;margin-top:6px}
+.card-ex{font-size:13px;color:#888;font-style:italic;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0ee}
+.mark-row{display:none;gap:8px;margin-top:8px}
+.mark-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.listen{font-size:12px;padding:5px 10px;margin:8px 6px 0 0;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}.listen:hover{background:#f0f0ee}
+.btn-k{color:#0F6E56;border-color:#9FE1CB}.btn-k:hover{background:#E1F5EE}
+.btn-a{color:#993C1D;border-color:#F5C4B3}.btn-a:hover{background:#FAECE7}
+.nav-row{display:flex;gap:8px;margin-top:8px}
+.nav-row button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer}
+.nav-row button:hover{background:#f0f0ee}
+.done{text-align:center;padding:2rem 1rem;background:#fff;border-radius:12px;border:1px solid #e0e0dd}
+.done .big{font-size:44px;font-weight:500}
+.done .sub{font-size:14px;color:#888;margin:8px 0 20px}
+.done button{padding:8px 20px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:4px}
+.done button:hover{background:#f0f0ee}
+.dir-badge{font-size:11px;color:#888;text-align:right}
+.modal-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:12px;padding:20px;max-width:340px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,0.12)}
+.modal h3{font-size:15px;font-weight:500;margin-bottom:12px}
+.modal textarea{width:100%;height:80px;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;font-family:monospace;resize:none}
+.modal .modal-btns{display:flex;gap:8px;margin-top:10px}
+.modal .modal-btns button{flex:1;padding:7px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.modal .modal-btns button:hover{background:#f0f0ee}
+.btn-import-apply{background:#EAF3DE!important;color:#27500A;border-color:#9FE1CB!important}
+</style>
+</head>
+<body>
+<h1>Set 36: Sentences About Me</h1>
+<p class="subtitle">150 sentences about your life · CFD work · travel · sports · music · tech · reading · meeting people</p>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3 id="modal-title">Export progress</h3>
+    <textarea id="modal-text" placeholder="Paste your code here..."></textarea>
+    <div class="modal-btns">
+      <button onclick="closeModal()">Cancel</button>
+      <button id="modal-action-btn" onclick="modalAction()">Copy code</button>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <select id="ftopic">
+    <option value="all">All topics</option>
+    <option value="job-cfd">My work (CFD, career, job search)</option>
+    <option value="travel">Travel</option>
+    <option value="sports">Tennis, ping-pong, ice skating</option>
+    <option value="music">Guitar, singing, karaoke</option>
+    <option value="tech">Tech, Linux, NAS</option>
+    <option value="reading">Books and psychology</option>
+    <option value="people">Meeting people and relationships</option>
+  </select>
+  <button onclick="shuffle()">Shuffle</button>
+  <button onclick="toggleDir()">Flip direction</button>
+  <button onclick="reviewAgain()" id="btn-review" style="display:none">Review practice (0)</button>
+  <button onclick="openExport()">Export</button>
+  <button onclick="openImport()">Import</button>
+  <button class="btn-clear" onclick="confirmClear()">Clear progress</button>
+</div>
+<span class="saved-badge" id="saved-badge">Progress saved</span>
+
+<div class="stats">
+  <div class="stat"><span id="st">0</span>total</div>
+  <div class="stat"><span id="sk">0</span>know it</div>
+  <div class="stat"><span id="sa">0</span>practice</div>
+  <div class="stat"><span id="sl">0</span>left</div>
+</div>
+
+<div class="prog-bg"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+<div class="counter" id="ctr">-</div>
+<div id="area"></div>
+
+<script>
+const DECK_ID='set36';
+const ALL=[
+{"f": "Je travaille dans la CFD, c'est-à-dire la mécanique des fluides numérique.", "e": "I work in CFD, which means computational fluid dynamics.", "note": "Focus: c'est-à-dire", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Je simule la façon dont le carburant brûle dans les moteurs.", "e": "I simulate how fuel burns inside engines.", "note": "Focus: dont (relative pronoun)", "topic": "job-cfd", "diff": "intermediate"},
+{"f": "J'ai travaillé chez Convergent Science pendant environ quatre ans.", "e": "I worked at Convergent Science for about four years.", "note": "Focus: chez + company; pendant + durée", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'ai quitté cette entreprise il y a quelques mois.", "e": "I left that company a few months ago.", "note": "Focus: il y a + durée", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Mon travail, c'était d'aider les clients avec leurs simulations.", "e": "My job was to help customers with their simulations.", "note": "Focus: c'était de + infinitive", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'ai fait une thèse sur la combustion dans les moteurs.", "e": "I did a thesis on combustion in engines.", "note": "Focus: faire une thèse sur", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'utilise aussi l'apprentissage automatique pour accélérer les simulations.", "e": "I also use machine learning to speed up simulations.", "note": "Focus: pour + infinitive", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Une simulation peut prendre plusieurs jours.", "e": "A simulation can take several days.", "note": "Focus: prendre + durée", "topic": "job-cfd", "diff": "beginner"},
+{"f": "On les fait tourner sur un supercalculateur.", "e": "We run them on a supercomputer.", "note": "Focus: faire tourner; pronoun les", "topic": "job-cfd", "diff": "intermediate"},
+{"f": "Les résultats avaient l'air bizarres, alors j'ai vérifié les paramètres.", "e": "The results looked strange, so I checked the settings.", "note": "Focus: avoir l'air + adjective agreement", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Mon code a encore planté pendant la nuit.", "e": "My code crashed again during the night.", "note": "Focus: adverb placement: encore", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Je passe mes journées devant un écran.", "e": "I spend my days in front of a screen.", "note": "Focus: passer + temps", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'explique des choses compliquées de façon simple.", "e": "I explain complicated things in a simple way.", "note": "Focus: adjective after noun; de façon + adjective", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'aime aider les gens à résoudre des problèmes.", "e": "I like helping people solve problems.", "note": "Focus: aider quelqu'un à + infinitive", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'aimerais travailler directement avec les clients.", "e": "I'd like to work directly with customers.", "note": "Focus: conditionnel; adverb placement", "topic": "job-cfd", "diff": "intermediate"},
+{"f": "Je cherche un poste entre l'ingénierie et la vente.", "e": "I'm looking for a role between engineering and sales.", "note": "Focus: no preposition after chercher", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Mon objectif, c'est de devenir ingénieur d'avant-vente.", "e": "My goal is to become a presales engineer.", "note": "Focus: devenir; no article before profession", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Je postule chez plusieurs entreprises en ce moment.", "e": "I'm applying to several companies at the moment.", "note": "Focus: postuler chez", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'ai passé un entretien hier et ça s'est bien passé.", "e": "I had an interview yesterday and it went well.", "note": "Focus: se passer bien", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'attends leur réponse.", "e": "I'm waiting for their answer.", "note": "Focus: attendre + direct object", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Qu'est-ce que votre entreprise fait exactement ?", "e": "What exactly does your company do?", "note": "Focus: adverb after verb", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'apprends vite les nouveaux logiciels.", "e": "I learn new software quickly.", "note": "Focus: adjective before noun (BANGS); adverb placement", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Je fais des présentations en anglais et je progresse en français.", "e": "I give presentations in English and I'm improving in French.", "note": "Focus: en + language", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Je dois renvoyer mon CV.", "e": "I have to send my CV again.", "note": "Focus: re- prefix", "topic": "job-cfd", "diff": "beginner"},
+{"f": "Je travaille à distance quand je peux.", "e": "I work remotely when I can.", "note": "Focus: à distance", "topic": "job-cfd", "diff": "beginner"},
+{"f": "J'adore voyager seul.", "e": "I love traveling alone.", "note": "Focus: adorer + infinitive; seul", "topic": "travel", "diff": "beginner"},
+{"f": "J'ai visité beaucoup de pays en Europe.", "e": "I've visited a lot of countries in Europe.", "note": "Focus: en + continent; beaucoup de", "topic": "travel", "diff": "beginner"},
+{"f": "J'ai aussi voyagé en Asie du Sud-Est.", "e": "I've also traveled in Southeast Asia.", "note": "Focus: en + region; adverb placement", "topic": "travel", "diff": "beginner"},
+{"f": "Je suis allé aux États-Unis, au Canada et au Mexique.", "e": "I've been to the United States, Canada and Mexico.", "note": "Focus: aux / au + country; être (aller)", "topic": "travel", "diff": "intermediate"},
+{"f": "Quand on voyage seul, on rencontre plus de gens.", "e": "When you travel alone, you meet more people.", "note": "Focus: on; plus de", "topic": "travel", "diff": "beginner"},
+{"f": "Je préfère les auberges de jeunesse, c'est plus facile pour rencontrer des gens.", "e": "I prefer hostels, it's easier to meet people.", "note": "Focus: plus facile pour", "topic": "travel", "diff": "beginner"},
+{"f": "Je réserve mes vols quelques mois à l'avance.", "e": "I book my flights a few months in advance.", "note": "Focus: à l'avance", "topic": "travel", "diff": "beginner"},
+{"f": "Mon vol a eu deux heures de retard.", "e": "My flight was two hours late.", "note": "Focus: avoir ... de retard", "topic": "travel", "diff": "beginner"},
+{"f": "J'ai raté ma correspondance.", "e": "I missed my connection.", "note": "Focus: rater", "topic": "travel", "diff": "beginner"},
+{"f": "Excusez-moi, où est-ce que je peux acheter un billet ?", "e": "Excuse me, where can I buy a ticket?", "note": "Focus: où est-ce que", "topic": "travel", "diff": "beginner"},
+{"f": "Le train part de quel quai ?", "e": "Which platform does the train leave from?", "note": "Focus: partir de; spoken question", "topic": "travel", "diff": "beginner"},
+{"f": "Je voudrais une chambre pour deux nuits.", "e": "I'd like a room for two nights.", "note": "Focus: pour + durée", "topic": "travel", "diff": "beginner"},
+{"f": "Le petit-déjeuner est compris ?", "e": "Is breakfast included?", "note": "Focus: compris", "topic": "travel", "diff": "beginner"},
+{"f": "Vous pourriez me recommander un bon restaurant près d'ici ?", "e": "Could you recommend a good restaurant nearby?", "note": "Focus: adjective before noun (BANGS)", "topic": "travel", "diff": "beginner"},
+{"f": "Je me suis perdu, alors j'ai demandé mon chemin.", "e": "I got lost, so I asked for directions.", "note": "Focus: se perdre; demander son chemin", "topic": "travel", "diff": "beginner"},
+{"f": "J'y ai super bien mangé.", "e": "I ate really well there.", "note": "Focus: y; adverb placement", "topic": "travel", "diff": "beginner"},
+{"f": "Les gens y sont très accueillants.", "e": "The people there are very welcoming.", "note": "Focus: y; adjective agreement", "topic": "travel", "diff": "beginner"},
+{"f": "J'adorerais y retourner un jour.", "e": "I'd love to go back there one day.", "note": "Focus: conditionnel; y", "topic": "travel", "diff": "intermediate"},
+{"f": "Je prends beaucoup de photos quand je voyage.", "e": "I take a lot of photos when I travel.", "note": "Focus: beaucoup de", "topic": "travel", "diff": "beginner"},
+{"f": "Je voyage toujours avec un petit sac à dos.", "e": "I always travel with a small backpack.", "note": "Focus: toujours; petit before noun", "topic": "travel", "diff": "beginner"},
+{"f": "C'est moins cher si on réserve à l'avance.", "e": "It's cheaper if you book in advance.", "note": "Focus: moins cher; si + présent", "topic": "travel", "diff": "intermediate"},
+{"f": "Je ne parle pas la langue, mais je me débrouille.", "e": "I don't speak the language, but I manage.", "note": "Focus: se débrouiller", "topic": "travel", "diff": "beginner"},
+{"f": "Tu pars où en vacances ?", "e": "Where are you going on vacation?", "note": "Focus: partir en vacances", "topic": "travel", "diff": "beginner"},
+{"f": "Je pense aller en France l'année prochaine.", "e": "I'm thinking of going to France next year.", "note": "Focus: penser + infinitive; en + country", "topic": "travel", "diff": "beginner"},
+{"f": "Voyager a changé ma façon de voir les choses.", "e": "Traveling changed the way I see things.", "note": "Focus: infinitive as subject", "topic": "travel", "diff": "beginner"},
+{"f": "Je joue au tennis deux fois par semaine.", "e": "I play tennis twice a week.", "note": "Focus: jouer à; par semaine", "topic": "sports", "diff": "beginner"},
+{"f": "Tu veux faire un match ce week-end ?", "e": "Do you want to play a match this weekend?", "note": "Focus: faire un match", "topic": "sports", "diff": "beginner"},
+{"f": "Je travaille encore mon revers.", "e": "I'm still working on my backhand.", "note": "Focus: encore = still", "topic": "sports", "diff": "beginner"},
+{"f": "Mon service n'est pas très bon, mais je progresse.", "e": "My serve isn't very good, but I'm improving.", "note": "Focus: ne ... pas très", "topic": "sports", "diff": "beginner"},
+{"f": "Le court est réservé de dix-huit heures à dix-neuf heures.", "e": "The court is booked from six to seven.", "note": "Focus: de ... à", "topic": "sports", "diff": "beginner"},
+{"f": "J'ai perdu le premier set, mais j'ai gagné le match.", "e": "I lost the first set, but I won the match.", "note": "Focus: passé composé", "topic": "sports", "diff": "intermediate"},
+{"f": "J'aime le ping-pong parce que c'est rapide.", "e": "I like table tennis because it's fast.", "note": "Focus: aimer + definite article", "topic": "sports", "diff": "beginner"},
+{"f": "On fait une partie de ping-pong ?", "e": "Shall we play a game of ping-pong?", "note": "Focus: faire une partie de", "topic": "sports", "diff": "beginner"},
+{"f": "C'est à toi de servir.", "e": "It's your turn to serve.", "note": "Focus: c'est à toi de", "topic": "sports", "diff": "beginner"},
+{"f": "Je fais du patin à glace en hiver.", "e": "I go ice skating in winter.", "note": "Focus: faire du; en + season", "topic": "sports", "diff": "beginner"},
+{"f": "Je suis tombé trois fois, mais c'était marrant.", "e": "I fell three times, but it was fun.", "note": "Focus: être (tomber)", "topic": "sports", "diff": "intermediate"},
+{"f": "Où est-ce que je peux louer des patins ?", "e": "Where can I rent skates?", "note": "Focus: louer", "topic": "sports", "diff": "beginner"},
+{"f": "La patinoire ouvre à neuf heures.", "e": "The rink opens at nine.", "note": "Focus: ouvrir", "topic": "sports", "diff": "beginner"},
+{"f": "Je dois m'étirer avant de jouer.", "e": "I need to stretch before playing.", "note": "Focus: avant de + infinitive; pronominal", "topic": "sports", "diff": "intermediate"},
+{"f": "J'ai mal partout après le match.", "e": "I'm sore everywhere after the match.", "note": "Focus: avoir mal; partout", "topic": "sports", "diff": "beginner"},
+{"f": "Le sport m'aide à me vider la tête.", "e": "Sport helps me clear my head.", "note": "Focus: aider à", "topic": "sports", "diff": "beginner"},
+{"f": "Je ne suis pas très compétitif, je veux juste m'amuser.", "e": "I'm not very competitive, I just want to have fun.", "note": "Focus: s'amuser", "topic": "sports", "diff": "beginner"},
+{"f": "On joue tous les samedis matin.", "e": "We play every Saturday morning.", "note": "Focus: tous les samedis", "topic": "sports", "diff": "beginner"},
+{"f": "Tu peux me prêter ta raquette ?", "e": "Can you lend me your racket?", "note": "Focus: prêter à + me", "topic": "sports", "diff": "beginner"},
+{"f": "Beau match ! Tu as très bien joué aujourd'hui.", "e": "Great match! You played really well today.", "note": "Focus: adverb placement: très bien", "topic": "sports", "diff": "beginner"},
+{"f": "Je joue de la guitare le soir.", "e": "I play guitar in the evening.", "note": "Focus: jouer de + instrument", "topic": "music", "diff": "beginner"},
+{"f": "J'apprends une nouvelle chanson.", "e": "I'm learning a new song.", "note": "Focus: adjective before noun (BANGS)", "topic": "music", "diff": "beginner"},
+{"f": "J'ai mal aux doigts après avoir joué.", "e": "My fingers hurt after playing.", "note": "Focus: après avoir + participe; mal aux", "topic": "music", "diff": "beginner"},
+{"f": "Je dois changer les cordes.", "e": "I need to change the strings.", "note": "Focus: cordes", "topic": "music", "diff": "beginner"},
+{"f": "Tu peux nous jouer quelque chose ?", "e": "Can you play something for us?", "note": "Focus: quelque chose", "topic": "music", "diff": "beginner"},
+{"f": "Je ne suis pas un grand guitariste, mais ça me plaît.", "e": "I'm not a great guitarist, but I enjoy it.", "note": "Focus: plaire; grand before noun", "topic": "music", "diff": "intermediate"},
+{"f": "Je chante sous la douche.", "e": "I sing in the shower.", "note": "Focus: sous la douche", "topic": "music", "diff": "beginner"},
+{"f": "J'adore le karaoké, même si je chante faux.", "e": "I love karaoke, even if I sing off key.", "note": "Focus: même si + présent; chanter faux", "topic": "music", "diff": "intermediate"},
+{"f": "On va au karaoké vendredi soir !", "e": "Let's go to karaoke on Friday night!", "note": "Focus: au; no article with a day", "topic": "music", "diff": "beginner"},
+{"f": "Tu vas chanter quelle chanson ?", "e": "Which song are you going to sing?", "note": "Focus: quelle agreement", "topic": "music", "diff": "beginner"},
+{"f": "C'est trop aigu pour ma voix.", "e": "It's too high for my voice.", "note": "Focus: trop + adjective", "topic": "music", "diff": "beginner"},
+{"f": "Je ne me souviens plus des paroles.", "e": "I can't remember the lyrics anymore.", "note": "Focus: se souvenir de; ne ... plus", "topic": "music", "diff": "intermediate"},
+{"f": "Tout le monde a chanté ensemble, c'était génial.", "e": "Everybody sang together, it was great.", "note": "Focus: tout le monde + singular verb", "topic": "music", "diff": "beginner"},
+{"f": "J'aime toutes sortes de musique.", "e": "I like all kinds of music.", "note": "Focus: toutes sortes de", "topic": "music", "diff": "beginner"},
+{"f": "Tu joues d'un instrument ?", "e": "Do you play any instruments?", "note": "Focus: jouer de", "topic": "music", "diff": "beginner"},
+{"f": "Je veux apprendre un nouvel accord.", "e": "I want to learn a new chord.", "note": "Focus: nouvel before a vowel", "topic": "music", "diff": "beginner"},
+{"f": "La musique m'aide à me détendre après le travail.", "e": "Music helps me relax after work.", "note": "Focus: aider à + pronominal", "topic": "music", "diff": "intermediate"},
+{"f": "J'ai une chanson coincée dans la tête.", "e": "I have a song stuck in my head.", "note": "Focus: dans la tête", "topic": "music", "diff": "beginner"},
+{"f": "Baisse le son, s'il te plaît.", "e": "Turn the volume down, please.", "note": "Focus: imperative", "topic": "music", "diff": "beginner"},
+{"f": "Ça te dit de jouer ensemble un de ces jours ?", "e": "Do you want to jam together sometime?", "note": "Focus: ça te dit de + infinitive", "topic": "music", "diff": "beginner"},
+{"f": "Je bidouille des ordinateurs pendant mon temps libre.", "e": "I tinker with computers in my free time.", "note": "Focus: bidouiller (informal)", "topic": "tech", "diff": "beginner"},
+{"f": "J'utilise Linux sur mon ordinateur.", "e": "I run Linux on my computer.", "note": "Focus: utiliser", "topic": "tech", "diff": "beginner"},
+{"f": "J'ai installé un serveur chez moi pour stocker tous mes fichiers.", "e": "I set up a server at home to store all my files.", "note": "Focus: chez moi; tous + masc. plural", "topic": "tech", "diff": "beginner"},
+{"f": "Mon NAS contient tous mes films et toutes mes photos.", "e": "My NAS holds all my movies and photos.", "note": "Focus: tous / toutes agreement", "topic": "tech", "diff": "beginner"},
+{"f": "J'ai passé tout le week-end à régler un problème.", "e": "I spent the whole weekend fixing a problem.", "note": "Focus: passer ... à + infinitive", "topic": "tech", "diff": "beginner"},
+{"f": "Ça ne marche pas et je ne sais pas pourquoi.", "e": "It doesn't work and I don't know why.", "note": "Focus: savoir pourquoi", "topic": "tech", "diff": "beginner"},
+{"f": "Je dois redémarrer le serveur.", "e": "I have to restart the server.", "note": "Focus: re- prefix", "topic": "tech", "diff": "beginner"},
+{"f": "J'ai installé une mise à jour et tout a planté.", "e": "I installed an update and everything crashed.", "note": "Focus: tout + avoir", "topic": "tech", "diff": "beginner"},
+{"f": "Tu as essayé de l'éteindre et de le rallumer ?", "e": "Did you try turning it off and on again?", "note": "Focus: essayer de; object pronouns", "topic": "tech", "diff": "intermediate"},
+{"f": "J'apprends à utiliser Docker.", "e": "I'm learning to use Docker.", "note": "Focus: apprendre à + infinitive", "topic": "tech", "diff": "beginner"},
+{"f": "J'aime comprendre comment les choses fonctionnent.", "e": "I like understanding how things work.", "note": "Focus: fonctionner", "topic": "tech", "diff": "beginner"},
+{"f": "J'automatise tout ce que je peux.", "e": "I automate everything I can.", "note": "Focus: tout ce que", "topic": "tech", "diff": "beginner"},
+{"f": "Tu peux m'aider avec mon ordinateur ?", "e": "Can you help me with my computer?", "note": "Focus: m'aider", "topic": "tech", "diff": "beginner"},
+{"f": "Mon mot de passe ne marche plus.", "e": "My password doesn't work anymore.", "note": "Focus: ne ... plus", "topic": "tech", "diff": "beginner"},
+{"f": "Je fais une sauvegarde de mes fichiers toutes les semaines.", "e": "I back up my files every week.", "note": "Focus: toutes les semaines", "topic": "tech", "diff": "beginner"},
+{"f": "Internet est très lent aujourd'hui.", "e": "The internet is very slow today.", "note": "Focus: lent", "topic": "tech", "diff": "beginner"},
+{"f": "Je télécharge un film, ça va prendre une heure.", "e": "I'm downloading a movie, it's going to take an hour.", "note": "Focus: futur proche", "topic": "tech", "diff": "beginner"},
+{"f": "Je préfère les logiciels libres.", "e": "I prefer open-source software.", "note": "Focus: logiciel libre", "topic": "tech", "diff": "beginner"},
+{"f": "C'est un bon conseil, merci !", "e": "That's a good tip, thanks!", "note": "Focus: conseil is masculine", "topic": "tech", "diff": "beginner"},
+{"f": "Je pourrais y passer des heures.", "e": "I could spend hours on that.", "note": "Focus: conditionnel; y", "topic": "tech", "diff": "intermediate"},
+{"f": "Je lis beaucoup, surtout des essais.", "e": "I read a lot, mostly non-fiction.", "note": "Focus: surtout", "topic": "reading", "diff": "beginner"},
+{"f": "Je suis en train de lire un livre sur les relations.", "e": "I'm reading a book about relationships.", "note": "Focus: être en train de", "topic": "reading", "diff": "beginner"},
+{"f": "Je m'intéresse à la psychologie.", "e": "I'm interested in psychology.", "note": "Focus: s'intéresser à", "topic": "reading", "diff": "beginner"},
+{"f": "J'aime comprendre pourquoi les gens se comportent comme ça.", "e": "I like understanding why people behave like that.", "note": "Focus: se comporter", "topic": "reading", "diff": "beginner"},
+{"f": "Ce livre a changé ma façon de voir les couples.", "e": "This book changed the way I see couples.", "note": "Focus: ma façon de + infinitive", "topic": "reading", "diff": "beginner"},
+{"f": "Tu as lu quelque chose d'intéressant récemment ?", "e": "Have you read anything interesting lately?", "note": "Focus: quelque chose de + adjective", "topic": "reading", "diff": "beginner"},
+{"f": "Je te le recommande, c'est très bien écrit.", "e": "I recommend it, it's very well written.", "note": "Focus: double pronouns: te le", "topic": "reading", "diff": "intermediate"},
+{"f": "Je l'ai fini en deux jours.", "e": "I finished it in two days.", "note": "Focus: en + durée", "topic": "reading", "diff": "beginner"},
+{"f": "Je lis avant de dormir tous les soirs.", "e": "I read before bed every night.", "note": "Focus: avant de + infinitive", "topic": "reading", "diff": "beginner"},
+{"f": "Je prends des notes en lisant.", "e": "I take notes while I read.", "note": "Focus: gérondif", "topic": "reading", "diff": "beginner"},
+{"f": "L'auteur l'explique avec des exemples simples.", "e": "The author explains it with simple examples.", "note": "Focus: adjective after noun", "topic": "reading", "diff": "beginner"},
+{"f": "La communication est la clé d'une relation.", "e": "Communication is the key in a relationship.", "note": "Focus: clé de", "topic": "reading", "diff": "beginner"},
+{"f": "Les couples se disputent toujours pour les mêmes choses.", "e": "Couples always argue about the same things.", "note": "Focus: se disputer; mêmes", "topic": "reading", "diff": "beginner"},
+{"f": "J'aurais aimé le lire plus tôt.", "e": "I wish I'd read it earlier.", "note": "Focus: conditionnel passé", "topic": "reading", "diff": "intermediate"},
+{"f": "Tu as des livres à me recommander ?", "e": "Do you have any book recommendations?", "note": "Focus: des + noun + à + infinitive", "topic": "reading", "diff": "beginner"},
+{"f": "Je suis très sociable, j'adore rencontrer de nouvelles personnes.", "e": "I'm very sociable, I love meeting new people.", "note": "Focus: nouvelles before noun", "topic": "people", "diff": "beginner"},
+{"f": "Je parle à tout le monde, même aux inconnus.", "e": "I talk to everyone, even strangers.", "note": "Focus: parler à; même aux", "topic": "people", "diff": "beginner"},
+{"f": "Je viens d'Inde, du Pendjab.", "e": "I come from India, from Punjab.", "note": "Focus: venir de / du", "topic": "people", "diff": "intermediate"},
+{"f": "J'habite à Toronto depuis septembre.", "e": "I've lived in Toronto since September.", "note": "Focus: depuis + present; à + city", "topic": "people", "diff": "beginner"},
+{"f": "Je cherche à me faire des amis ici.", "e": "I'm trying to make friends here.", "note": "Focus: se faire des amis", "topic": "people", "diff": "beginner"},
+{"f": "Tu veux qu'on se voie ce week-end ?", "e": "Do you want us to meet this weekend?", "note": "Focus: vouloir que + subjonctif", "topic": "people", "diff": "intermediate"},
+{"f": "Je suis nul pour draguer.", "e": "I'm bad at flirting.", "note": "Focus: nul pour + infinitive", "topic": "people", "diff": "beginner"},
+{"f": "Je suis stressé quand je parle à une fille qui me plaît.", "e": "I get nervous when I talk to a girl I like.", "note": "Focus: qui me plaît", "topic": "people", "diff": "beginner"},
+{"f": "Je ne sais jamais quoi dire.", "e": "I never know what to say.", "note": "Focus: ne ... jamais; quoi + infinitive", "topic": "people", "diff": "beginner"},
+{"f": "Je devrais avoir plus confiance en moi.", "e": "I should be more confident.", "note": "Focus: conditionnel; avoir confiance en", "topic": "people", "diff": "intermediate"},
+{"f": "Je n'ose pas lui demander son numéro.", "e": "I don't dare ask for her number.", "note": "Focus: oser; lui", "topic": "people", "diff": "beginner"},
+{"f": "Elle est vraiment gentille, j'aimerais la revoir.", "e": "She's really nice, I'd like to see her again.", "note": "Focus: conditionnel; revoir", "topic": "people", "diff": "intermediate"},
+{"f": "On s'est super bien entendus tout de suite.", "e": "We got along really well right away.", "note": "Focus: s'entendre; agreement with on = plural", "topic": "people", "diff": "beginner"},
+{"f": "Tu veux boire un verre avec moi ?", "e": "Do you want to grab a drink with me?", "note": "Focus: boire un verre", "topic": "people", "diff": "beginner"},
+{"f": "J'ai passé une super soirée, merci.", "e": "I had a great evening, thank you.", "note": "Focus: passer une soirée", "topic": "people", "diff": "beginner"},
+{"f": "Désolé, je suis un peu timide au début.", "e": "Sorry, I'm a bit shy at first.", "note": "Focus: au début", "topic": "people", "diff": "beginner"},
+{"f": "L'honnêteté, c'est ce qui compte le plus.", "e": "Honesty matters more than anything.", "note": "Focus: ce qui", "topic": "people", "diff": "beginner"},
+{"f": "J'écoute plus que je parle.", "e": "I listen more than I talk.", "note": "Focus: plus que", "topic": "people", "diff": "beginner"},
+{"f": "Une bonne relation demande des efforts.", "e": "A good relationship takes effort.", "note": "Focus: bonne before noun", "topic": "people", "diff": "beginner"},
+{"f": "On a parlé pendant des heures.", "e": "We talked for hours.", "note": "Focus: pendant + durée", "topic": "people", "diff": "beginner"},
+{"f": "Parle-moi de toi.", "e": "Tell me about yourself.", "note": "Focus: imperative with moi", "topic": "people", "diff": "beginner"},
+{"f": "Tu fais quoi pour t'amuser ?", "e": "What do you do for fun?", "note": "Focus: pour + pronominal infinitive", "topic": "people", "diff": "intermediate"},
+{"f": "Je suis extraverti, ça me donne de l'énergie d'être avec des gens.", "e": "I'm an extrovert, I get energy from being around people.", "note": "Focus: ça me donne", "topic": "people", "diff": "beginner"},
+{"f": "On reste en contact !", "e": "Let's keep in touch!", "note": "Focus: rester en contact", "topic": "people", "diff": "beginner"},
+{"f": "Ravi de t'avoir rencontré, à bientôt !", "e": "It was nice meeting you, see you soon!", "note": "Focus: infinitif passé", "topic": "people", "diff": "intermediate"},
+];
+
+let deck=[],cur=0,flipped=false,showFR=false,known=new Set(),again=new Set();
+function saveProgress(){try{localStorage.setItem('fc_known_'+DECK_ID,JSON.stringify([...known]));localStorage.setItem('fc_again_'+DECK_ID,JSON.stringify([...again]));localStorage.setItem('fc_cur_'+DECK_ID,String(cur));localStorage.setItem('fc_dir_'+DECK_ID,showFR?'1':'0');localStorage.setItem('fc_topic_'+DECK_ID,document.getElementById('ftopic').value);showSaved();}catch(e){}}
+function loadProgress(){try{const t=localStorage.getItem('fc_topic_'+DECK_ID);if(t)document.getElementById('ftopic').value=t;const k=localStorage.getItem('fc_known_'+DECK_ID);const a=localStorage.getItem('fc_again_'+DECK_ID);const c=localStorage.getItem('fc_cur_'+DECK_ID);const d=localStorage.getItem('fc_dir_'+DECK_ID);if(k)known=new Set(JSON.parse(k));if(a)again=new Set(JSON.parse(a));if(c)cur=parseInt(c);if(d!==null)showFR=d==='1';}catch(e){}}
+function confirmClear(){if(confirm('Clear all saved progress for this set?')){try{['fc_known_','fc_again_','fc_cur_','fc_dir_','fc_topic_'].forEach(k=>localStorage.removeItem(k+DECK_ID));}catch(e){}known=new Set();again=new Set();cur=0;showFR=false;build();}}
+function pickVoice(){const vs=speechSynthesis.getVoices();const n=x=>(x.lang||'').replace('_','-').toLowerCase();return vs.find(x=>n(x)==='fr-fr')||vs.find(x=>n(x).startsWith('fr'));}
+function speak(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=r||1;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+let savedTimer=null;
+function showSaved(){const b=document.getElementById('saved-badge');if(b){b.style.display='inline';if(savedTimer)clearTimeout(savedTimer);savedTimer=setTimeout(()=>{b.style.display='none';},2000);}}
+function build(){const t=document.getElementById('ftopic').value;deck=ALL.filter(c=>t==='all'||c.topic===t);if(cur>=deck.length)cur=0;flipped=false;updateReviewBtn();render();updateStats();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}cur=0;flipped=false;saveProgress();render();updateStats();}
+function toggleDir(){showFR=!showFR;flipped=false;saveProgress();render();}
+function updateReviewBtn(){const btn=document.getElementById('btn-review');if(btn){if(again.size>0){btn.style.display='inline';btn.textContent='Review practice ('+again.size+')';}else{btn.style.display='none';}}}
+function reviewAgain(){deck=ALL.filter(c=>again.has(ALL.indexOf(c)));cur=0;flipped=false;render();updateStats();}
+function updateStats(){document.getElementById('st').textContent=deck.length;document.getElementById('sk').textContent=known.size;document.getElementById('sa').textContent=again.size;document.getElementById('sl').textContent=Math.max(0,deck.length-cur);const p=deck.length?Math.round((cur/deck.length)*100):0;document.getElementById('prog').style.width=p+'%';document.getElementById('ctr').textContent=deck.length?'Card '+(cur+1)+' of '+deck.length:'No cards';updateReviewBtn();}
+function render(){
+  const a=document.getElementById('area');
+  if(!deck.length){a.innerHTML='<p style="color:#888;padding:1rem 0">No cards for this filter.</p>';return;}
+  if(cur>=deck.length){const k=known.size,ag=again.size;a.innerHTML=`<div class="done"><div class="big">${k}/${deck.length}</div><div class="sub">You knew ${k} - ${ag} marked for practice.</div><button onclick="build()">Restart</button></div>`;return;}
+  const c=deck[cur];
+  const idx=ALL.indexOf(c);
+  const isKnown=known.has(idx);const isAgain=again.has(idx);
+  const statusDot=isKnown?'<span style="font-size:11px;color:#0F6E56">✓ know it</span>':isAgain?'<span style="font-size:11px;color:#993C1D">↻ practice</span>':'';
+  const diffClass=c.diff==='intermediate'?'b-int':'b-beg';
+  const frontText=showFR?c.f:c.e;
+  const backMeaning=showFR?c.e:c.f;
+  const isWarning=c.f.startsWith('⚠');
+  a.innerHTML=`<div class="card-wrap" onclick="flip()">
+    <div class="face front" id="face-front">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span><span class="badge ${diffClass}">${c.diff}</span>${statusDot}</div><div class="card-word">${frontText}</div>${showFR?`<button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>`:''}<div class="card-hint">tap to reveal</div></div>
+      <div class="dir-badge">${showFR?'FR → EN':'EN → FR'}</div>
+    </div>
+    <div class="face back hidden" id="face-back">
+      <div><div class="badges"><span class="badge b-topic">${c.topic}</span></div><div class="card-trans">${backMeaning}</div><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,1)">🔊 Listen</button><button class="listen" onclick="event.stopPropagation();speak(deck[cur].f,0.7)">🐢 Slow</button>${c.note?`<div class="${isWarning?'card-note-red':'card-note'}">${c.note}</div>`:''}${c.ex?`<div class="card-ex">${c.ex}</div>`:''}</div>
+    </div>
+  </div>
+  <div class="mark-row" id="mr"><button class="btn-a" onclick="markA()">Practice again</button><button class="btn-k" onclick="markK()">Know it</button></div>
+  <div class="nav-row"><button onclick="prev()">&#8592; Back</button><button onclick="next()">Next &#8594;</button></div>`;
+  updateStats();
+}
+function flip(){flipped=!flipped;document.getElementById('face-front').classList.toggle('hidden',flipped);document.getElementById('face-back').classList.toggle('hidden',!flipped);document.getElementById('mr').style.display=flipped?'flex':'none';}
+function markK(){const idx=ALL.indexOf(deck[cur]);known.add(idx);again.delete(idx);saveProgress();next();}
+function markA(){const idx=ALL.indexOf(deck[cur]);again.add(idx);known.delete(idx);saveProgress();next();}
+function next(){flipped=false;cur=Math.min(cur+1,deck.length);saveProgress();render();}
+function prev(){flipped=false;cur=Math.max(cur-1,0);saveProgress();render();}
+document.getElementById('ftopic').addEventListener('change',()=>{known=new Set();again=new Set();cur=0;saveProgress();build();});
+loadProgress();build();
+let _modalMode='export';
+function openExport(){_modalMode='export';const data={known:[...known],again:[...again],cur,dir:showFR};const code=btoa(JSON.stringify(data));document.getElementById('modal-title').textContent='Export progress';document.getElementById('modal-text').value=code;document.getElementById('modal-text').readOnly=true;document.getElementById('modal-action-btn').textContent='Copy code';document.getElementById('modal-action-btn').className='';document.getElementById('modal-bg').classList.add('open');}
+function openImport(){_modalMode='import';document.getElementById('modal-title').textContent='Import progress';document.getElementById('modal-text').value='';document.getElementById('modal-text').readOnly=false;document.getElementById('modal-text').placeholder='Paste your code here...';document.getElementById('modal-action-btn').textContent='Apply code';document.getElementById('modal-action-btn').className='btn-import-apply';document.getElementById('modal-bg').classList.add('open');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function modalAction(){
+  if(_modalMode==='export'){const t=document.getElementById('modal-text');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);});}catch(e){document.execCommand('copy');document.getElementById('modal-action-btn').textContent='Copied!';setTimeout(closeModal,1000);}}
+  else{const code=document.getElementById('modal-text').value.trim();try{const data=JSON.parse(atob(code));if(data.known)known=new Set(data.known);if(data.again)again=new Set(data.again);if(typeof data.cur==='number')cur=data.cur;if(typeof data.dir==='boolean')showFR=data.dir;saveProgress();closeModal();build();}catch(e){alert('Invalid code - please check and try again.');}}
+}
+</script>
+</body>
+</html>
